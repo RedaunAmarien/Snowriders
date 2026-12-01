@@ -7955,76 +7955,198 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2569e508f04b9be4e92ae0c1bf386b4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  routes:
-  - slices:
-    - splineIndex: 0
-      range:
-        m_Start: 0
-        m_Count: 35
-        m_Direction: 0
-      isEnabled: 1
-      sliceLength: 0
-      distanceFromStart: 0
-    totalLength: 0
-  - slices:
-    - splineIndex: 0
-      range:
-        m_Start: 0
-        m_Count: 16
-        m_Direction: 0
-      isEnabled: 1
-      sliceLength: 0
-      distanceFromStart: 0
-    - splineIndex: 1
-      range:
-        m_Start: 0
-        m_Count: 14
-        m_Direction: 0
-      isEnabled: 1
-      sliceLength: 0
-      distanceFromStart: 0
-    - splineIndex: 0
-      range:
-        m_Start: 30
-        m_Count: 35
-        m_Direction: 0
-      isEnabled: 1
-      sliceLength: 0
-      distanceFromStart: 0
-    totalLength: 0
+  navigationType: 0
+  container: {fileID: 1837097308}
   waypoints:
-  - position: {x: 4.7530365, y: 13.866306, z: -34.204666}
-    rotation: {x: 0, y: 0, z: 0}
-    size: {x: 0, y: 0, z: 0}
-    tryJump: 0
-    tryGrab: 0
-    tricksPossible: 0
-    targetableRadius: 0
-    targetRadius: 0
-  - position: {x: -4.2243195, y: 12.556579, z: -18.0597}
-    rotation: {x: 0, y: 0, z: 0}
-    size: {x: 0, y: 0, z: 0}
-    tryJump: 0
-    tryGrab: 0
-    tricksPossible: 0
-    targetableRadius: 0
-    targetRadius: 0
-  - position: {x: -13.949614, y: 18.983334, z: 18.247314}
-    rotation: {x: 0, y: 0, z: 0}
-    size: {x: 0, y: 0, z: 0}
-    tryJump: 0
-    tryGrab: 0
-    tricksPossible: 0
-    targetableRadius: 0
-    targetRadius: 0
-  - position: {x: -17.100851, y: 18.448532, z: 23.126598}
-    rotation: {x: 0, y: 0, z: 0}
-    size: {x: 0, y: 0, z: 0}
-    tryJump: 0
-    tryGrab: 0
-    tricksPossible: 0
-    targetableRadius: 0
-    targetRadius: 0
+  - <Position>k__BackingField: {x: 31.618092, y: 113.96405, z: -308.15082}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 01000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 32.040977, y: 109.84887, z: -287.55}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 02000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 32.5, y: 106.5, z: -268.5}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 03000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 29.5, y: 104.5, z: -258}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 04000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 18, y: 102, z: -246.5}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 05000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 0, y: 101.5, z: -244}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 06000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: -50.5, y: 99.5, z: -244}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 07000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: -65, y: 99.5, z: -247}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 08000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: -80.5, y: 99.5, z: -263.5}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 09000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: -81.5, y: 98.5, z: -291.5}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 0a000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: -59, y: 97.5, z: -310}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 0b000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: -36.5, y: 96.5, z: -307.5}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 0c000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: -19.5, y: 95.5, z: -287.5}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 0d000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: -17.5, y: 95, z: -265}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 0e000000
+    beforeJump: 1
+  - <Position>k__BackingField: {x: -18, y: 89, z: -253.5}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 0f000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: -18.5, y: 84.5, z: -235.5}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 10000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: -19.9163, y: 80.12915, z: -213.45802}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 1100000023000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: -15.5, y: 74.5, z: -186.5}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 12000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 3.5, y: 62, z: -157}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 13000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 11.5, y: 55, z: -138}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 14000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 4.5, y: 49.5, z: -115.5}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 15000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: -11.5, y: 46, z: -107}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 16000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: -30, y: 42, z: -92.5}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 17000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: -36.5, y: 37, z: -56}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 18000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: -19, y: 31, z: -20.5}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 19000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: -6, y: 26, z: 10.5}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 1a000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 0.5, y: 21.5, z: 51.5}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 1b000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 5.5, y: 20, z: 77.5}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 1c000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 14.5, y: 17, z: 95}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 1d000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 26.5, y: 12, z: 104.5}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 1e000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 38.5, y: 6.5, z: 120}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 1f000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 39, y: 4, z: 156.5}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 20000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 38.286087, y: 3.8537772, z: 178.85837}
+    <Radius>k__BackingField: 4.9168587
+    <NextUp>k__BackingField: 21000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 37.87698, y: 3.8537707, z: 215.02}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 22000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 38.133224, y: 3.8537722, z: 233.74524}
+    <Radius>k__BackingField: 1.1288605
+    <NextUp>k__BackingField: 00000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: -23.01163, y: 77.52944, z: -194.19453}
+    <Radius>k__BackingField: 3.1971855
+    <NextUp>k__BackingField: 24000000
+    beforeJump: 1
+  - <Position>k__BackingField: {x: -25.513063, y: 69.28546, z: -173.9367}
+    <Radius>k__BackingField: 5.601782
+    <NextUp>k__BackingField: 25000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: -25.984022, y: 66.77722, z: -145.816}
+    <Radius>k__BackingField: 5.601782
+    <NextUp>k__BackingField: 26000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: -25.675043, y: 64.38158, z: -119.56683}
+    <Radius>k__BackingField: 5.601782
+    <NextUp>k__BackingField: 27000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: -22.449375, y: 61.505016, z: -99.50251}
+    <Radius>k__BackingField: 5.601782
+    <NextUp>k__BackingField: 2800000029000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: -3.041888, y: 57.277042, z: -69.42441}
+    <Radius>k__BackingField: 5.601782
+    <NextUp>k__BackingField: 2a000000
+    beforeJump: 1
+  - <Position>k__BackingField: {x: -26.46965, y: 62.91461, z: -88.00282}
+    <Radius>k__BackingField: 4.3325386
+    <NextUp>k__BackingField: 17000000
+    beforeJump: 1
+  - <Position>k__BackingField: {x: 16.585484, y: 44.60133, z: -52.9872}
+    <Radius>k__BackingField: 6.8536215
+    <NextUp>k__BackingField: 2b000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 40.8072, y: 38.61465, z: -19.741062}
+    <Radius>k__BackingField: 6.8536215
+    <NextUp>k__BackingField: 2c000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 48.907883, y: 30.921751, z: 22.978132}
+    <Radius>k__BackingField: 6.8536215
+    <NextUp>k__BackingField: 2d000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 41.159454, y: 25.410404, z: 66.878845}
+    <Radius>k__BackingField: 5.092678
+    <NextUp>k__BackingField: 2e000000
+    beforeJump: 1
+  - <Position>k__BackingField: {x: 38.26124, y: 11.954778, z: 88.965996}
+    <Radius>k__BackingField: 5.092678
+    <NextUp>k__BackingField: 1e000000
+    beforeJump: 0
+  startWaypoint: 0
 --- !u!1001 &1872915675
 PrefabInstance:
   m_ObjectHideFlags: 0

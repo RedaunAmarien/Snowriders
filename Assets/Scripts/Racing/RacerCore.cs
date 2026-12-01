@@ -6,6 +6,7 @@ using UnityEngine.AI;
 using UnityEngine.Splines;
 
 [RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(PlayerRaceControls))]
 public class RacerCore : MonoBehaviour
 {
 

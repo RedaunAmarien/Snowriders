@@ -1546,18 +1546,61 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2569e508f04b9be4e92ae0c1bf386b4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  routes:
-  - slices:
-    - splineIndex: 0
-      range:
-        m_Start: 0
-        m_Count: 13
-        m_Direction: 0
-      isEnabled: 1
-      sliceLength: 0
-      distanceFromStart: 0
-    totalLength: 0
-  waypoints: []
+  navigationType: 0
+  container: {fileID: 1598871904}
+  waypoints:
+  - <Position>k__BackingField: {x: -0.048095405, y: 96.607155, z: 155.37395}
+    <Radius>k__BackingField: 3.944542
+    <NextUp>k__BackingField: 01000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 0, y: 95, z: 145.5}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 02000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 0, y: 87.5, z: 132.5}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 03000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 0, y: 35, z: 58.5}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 04000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 0, y: 13.5, z: 28}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 05000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 0, y: 1, z: 10}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 06000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 0, y: -2.5, z: -0.5}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 07000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 0.5, y: -1.5, z: -10.5}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 08000000
+    beforeJump: 1
+  - <Position>k__BackingField: {x: 1, y: -2.5, z: -19}
+    <Radius>k__BackingField: 5
+    <NextUp>k__BackingField: 09000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 1.09375, y: -24.114744, z: -57.805798}
+    <Radius>k__BackingField: 24.167301
+    <NextUp>k__BackingField: 0a000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 0.82103944, y: -66.96322, z: -82.67868}
+    <Radius>k__BackingField: 2.231041
+    <NextUp>k__BackingField: 0b000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 0, y: -67.5, z: -94.5}
+    <Radius>k__BackingField: 2.5496433
+    <NextUp>k__BackingField: 0c000000
+    beforeJump: 0
+  - <Position>k__BackingField: {x: 0, y: -67.5, z: -129.5}
+    <Radius>k__BackingField: 1.4318495
+    <NextUp>k__BackingField: 00000000
+    beforeJump: 0
 --- !u!1 &1644323656
 GameObject:
   m_ObjectHideFlags: 0

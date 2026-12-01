@@ -4,6 +4,8 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Splines;
 
+[RequireComponent(typeof(RacerCore))]
+[RequireComponent(typeof(PlayerRaceControls))]
 public class AIControls : MonoBehaviour
 {
     public bool isNotAI;
@@ -16,8 +18,9 @@ public class AIControls : MonoBehaviour
     public bool finished;
     public bool foundTarget;
     //public bool usingAlt;
-    //Vector3 offsetWaypoint;
-    //AIWaypoint aiWaypoint;
+    AIPathManager aIPath;
+    int previousWaypointIndex;
+    int nextWaypointIndex;
     RacerCore racerCore;
     PlayerRaceControls playerRaceControls;
     public float distFromDest;
@@ -36,6 +39,7 @@ public class AIControls : MonoBehaviour
     public float distanceFromTarget;
     public float minNavRange;
     public float maxNavRange;
+    Vector2 waypointOffset;
 
     void Start()
     {
@@ -45,9 +49,10 @@ public class AIControls : MonoBehaviour
         finished = false;
         racerCore = GetComponent<RacerCore>();
         playerRaceControls = GetComponent<PlayerRaceControls>();
-        //prevWaypoint = startWaypoint;
-        //aiWaypoint = prevWaypoint.GetComponent<AIWaypoint>();
-        //nextWaypoint = aiWaypoint.nextInChain;
+        aIPath = FindAnyObjectByType<AIPathManager>();
+
+        previousWaypointIndex = aIPath.startWaypoint;
+        nextWaypointIndex = aIPath.waypoints[previousWaypointIndex].NextUp[0];
         racerCore.navPath = new NavMeshPath();
         NavMesh.CalculatePath(transform.position, racerCore.liftPosition, NavMesh.AllAreas, racerCore.navPath);
 
@@ -63,49 +68,18 @@ public class AIControls : MonoBehaviour
         if (finished || playerRaceControls.lockControls)
             return;
 
-        // Waypoint Navigation
-        turnAngleTarget = Vector3.forward;
-
-
-        // NavMesh Navigation
-        //if (racerCore.navPath != null && racerCore.navPath.corners.Length > 1)
-        //{
-        //    distFromDest = Vector3.Distance(racerCore.navPath.corners[0], racerCore.navPath.corners[1]);
-        //    cornerCount = racerCore.navPath.corners.Length;
-        //    if (racerCore.navPath.corners.Length > 2)
-        //    {
-        //        for (int i = 1; i < racerCore.navPath.corners.Length - 1; i++)
-        //        {
-        //            distFromDest += Vector3.Distance(racerCore.navPath.corners[i], racerCore.navPath.corners[i + 1]);
-        //        }
-        //    }
-        //    turnAngleTarget = racerCore.navPath.corners[1];
-        //}
-        //else
-        //{
-        //    if (racerCore.distanceToLift < 15)
-        //    {
-        //        turnAngleTarget = racerCore.liftPosition;
-        //    }
-        //    else
-        //    {
-        //        turnAngleTarget = transform.position + transform.forward * 10;
-        //    }
-        //}
-        //Debug.DrawLine(transform.position, turnAngleTarget, Color.green);
-
-        // Spline Navigation
-        //splinePoint = racerCore.nearestSplineTime;
-        //if (splinePoint >= 1)
-        //    splinePoint = 1;
-        //racerCore.aiSplinePath.Evaluate(splinePoint, out Unity.Mathematics.float3 pos, out Unity.Mathematics.float3 tan, out Unity.Mathematics.float3 up);
-        //Vector3 tangentTarget = Vector3.Normalize(tan) + transform.position;
-        //Vector3 positionTarget = (Vector3)pos + Vector3.Normalize(tan) * 5;
-        //float factor = Mathf.InverseLerp(minNavRange, maxNavRange, racerCore.distanceFromSpline);
-        //float factor = Mathf.Lerp(0, racerCore.speed, racerCore.relativeVelocity.z);
-        //turnAngleTarget = Vector3.Lerp(tangentTarget, positionTarget, factor);
-        //distanceFromTarget = Vector3.Distance(transform.position, turnAngleTarget);
-        //Debug.DrawLine(transform.position, turnAngleTarget, Color.yellow);
+        switch (aIPath.navigationType)
+        {
+            case AIPathManager.NavigationType.Waypoints:
+                turnAngleTarget = NavigateWaypoint();
+                break;
+            case AIPathManager.NavigationType.Spline:
+                turnAngleTarget = NavigateSpline();
+                break;
+            case AIPathManager.NavigationType.NavMesh:
+                turnAngleTarget = NavigateMesh();
+                break;
+        }
 
         // Finalize Turning
         turnAngle = Vector3.SignedAngle(turnAngleTarget - transform.position, transform.forward, transform.up);
@@ -120,7 +94,7 @@ public class AIControls : MonoBehaviour
         else if (racerCore.relativeVelocity.z <= racerCore.speed * 0.5f)
             currentPriority = Priority.Speed;
         else if (racerCore.navPath.corners.Length > 2 && racerCore.navPath.corners[1].y - racerCore.navPath.corners[2].y > 5)
-                currentPriority = Priority.Combos;
+            currentPriority = Priority.Combos;
 
         else if (racerCore.currentWeapon != ItemProjectile.WeaponType.None)
             currentPriority = Priority.AttackRed;
@@ -183,6 +157,79 @@ public class AIControls : MonoBehaviour
             targetTurn = Vector2.zero;
         actualTurn = Vector2.MoveTowards(actualTurn, targetTurn, stickMoveSpeed * Time.deltaTime);
         playerRaceControls.lStickPos = actualTurn;
+    }
+
+    Vector3 NavigateWaypoint()
+    {
+        // Simple Waypoint Navigation inspired by Mario Kart
+        Vector3 target = new Vector3(waypointOffset.x, 0, waypointOffset.y) * aIPath.waypoints[nextWaypointIndex].Radius + aIPath.waypoints[nextWaypointIndex].Position;
+
+        if (Vector3.Distance(transform.position, aIPath.waypoints[nextWaypointIndex].Position) < Vector3.Distance(transform.position, aIPath.waypoints[previousWaypointIndex].Position))
+        {
+            FindNextWaypoint();
+        }
+
+        // TODO Complex Waypoint Navigation?
+        // Make AI players feel more natural
+
+        Debug.DrawLine(transform.position, target, Color.blue);
+        return target;
+    }
+
+    Vector3 NavigateSpline()
+    {
+        // Spline Navigation
+        splinePoint = racerCore.nearestSplineTime;
+        if (splinePoint >= 1)
+            splinePoint = 1;
+        racerCore.aiSplinePath.Evaluate(splinePoint, out Unity.Mathematics.float3 pos, out Unity.Mathematics.float3 dir, out Unity.Mathematics.float3 up);
+        Vector3 tangentTarget = Vector3.Normalize(dir) + transform.position;
+        Vector3 positionTarget = (Vector3)pos + Vector3.Normalize(dir) * 5;
+        float factor = Mathf.InverseLerp(minNavRange, maxNavRange, racerCore.distanceFromSpline);
+        //float factor = Mathf.Lerp(0, racerCore.speed, racerCore.relativeVelocity.z);
+        Vector3 target = Vector3.Lerp(tangentTarget, positionTarget, factor);
+        //distanceFromTarget = Vector3.Distance(transform.position, target);
+        Debug.DrawLine(transform.position, target, Color.yellow);
+        return target;
+    }
+
+    Vector3 NavigateMesh()
+    {
+        // NavMesh Navigation
+        Vector3 target;
+        if (racerCore.navPath != null && racerCore.navPath.corners.Length > 1)
+        {
+            distFromDest = Vector3.Distance(racerCore.navPath.corners[0], racerCore.navPath.corners[1]);
+            cornerCount = racerCore.navPath.corners.Length;
+            if (racerCore.navPath.corners.Length > 2)
+            {
+                for (int i = 1; i < racerCore.navPath.corners.Length - 1; i++)
+                {
+                    distFromDest += Vector3.Distance(racerCore.navPath.corners[i], racerCore.navPath.corners[i + 1]);
+                }
+            }
+            target = racerCore.navPath.corners[1];
+        }
+        else
+        {
+            if (racerCore.distanceToLift < 15)
+            {
+                target = racerCore.liftPosition;
+            }
+            else
+            {
+                target = transform.position + transform.forward * 10;
+            }
+        }
+        Debug.DrawLine(transform.position, target, Color.green);
+        return target;
+    }
+
+    void FindNextWaypoint()
+    {
+        waypointOffset = Random.insideUnitCircle;
+        previousWaypointIndex = nextWaypointIndex;
+        nextWaypointIndex = aIPath.waypoints[previousWaypointIndex].NextUp[Random.Range(0, aIPath.waypoints[previousWaypointIndex].NextUp.Length)];
     }
 
     //void SwitchWaypoint()
