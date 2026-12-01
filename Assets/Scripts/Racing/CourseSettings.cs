@@ -21,6 +21,7 @@ public class CourseSettings : MonoBehaviour
     public Sprite miniMapSprite;
     public GameObject track;
     public GameObject startCheckpoint, startWaypoint;
+    public CheckpointManager checkpointManager;
 
     void Awake()
     {

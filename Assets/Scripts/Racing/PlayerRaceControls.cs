@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 public class PlayerRaceControls : MonoBehaviour
 {
 
-    Rigidbody rigid;
+    //Rigidbody rigid;
     public int controllerIndex;
     public bool fire1Down, fire2Down, rightStickinUse, jumpPressed;
     public bool lockControls, raceOver, comboAble;
@@ -22,10 +22,10 @@ public class PlayerRaceControls : MonoBehaviour
         racerCore = GetComponent<RacerCore>();
 
         //Initialize objects.
-        rigid = gameObject.GetComponent<Rigidbody>();
+        //rigid = gameObject.GetComponent<Rigidbody>();
         racerCore.spotLock = true;
         lockControls = true;
-        rigid.maxAngularVelocity = 0.05f;
+        //rigid.maxAngularVelocity = 0.05f;
     }
 
     void Update()
@@ -71,7 +71,7 @@ public class PlayerRaceControls : MonoBehaviour
                 {
                     var t = lStickPos.x * racerCore.turnSpeed * Time.deltaTime;
                     //transform.Rotate(0, t / 2, 0);
-                    rigid.AddRelativeTorque(0, t / 2, 0, ForceMode.Acceleration);
+                    //rigid.AddRelativeTorque(0, t / 2, 0, ForceMode.Acceleration);
                 }
             }
 

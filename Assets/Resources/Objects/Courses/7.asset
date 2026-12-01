@@ -16,7 +16,7 @@ MonoBehaviour:
   courseSceneName: Track7
   courseCutsceneName: 
   courseIndex: 7
-  defaultLapCount: 10
+  defaultLapCount: 3
   courseLength: 0
   defaultCpu:
   - {fileID: 11400000, guid: be0dd09675e96fb419aae61bd4acaff2, type: 2}

@@ -114,7 +114,7 @@ public class TrackManager : MonoBehaviour
             player[i] = Instantiate(playerPrefab, courseSettings.playerSpawn[i].position, courseSettings.playerSpawn[i].rotation);
             racerCore[i] = player[i].GetComponent<RacerCore>();
             racerCore[i].playerNum = i;
-            racerCore[i].firstCheckpoint = courseSettings.startCheckpoint;
+            //racerCore[i].firstCheckpoint = courseSettings.checkpointManager.checkpoints[0];
             racerCore[i].playerStartPoint = courseSettings.startPoint;
             racerCore[i].spotLock = true;
             aiControls[i] = player[i].GetComponent<AIControls>();

@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Splines;
 
+[RequireComponent(typeof(Rigidbody))]
 public class RacerCore : MonoBehaviour
 {
 
@@ -79,14 +80,14 @@ public class RacerCore : MonoBehaviour
 
     // Objects
     [Header("References")]
-    public List<Checkpoint> checkpointList;
-    public GameObject firstCheckpoint;
+    //public Checkpoint firstCheckpoint;
     public TrackManager trackManager;
     public Animator animator;
     public Transform playerStartPoint;
     public NavMeshPath navPath;
-    [SerializeField] GameObject lastCheckpoint;
-    [SerializeField] GameObject nextCheckpoint;
+    [SerializeField] CheckpointManager checkManager;
+    [SerializeField] int checkIndex;
+    [SerializeField] int prevCheckIndex;
     [SerializeField] AudioMaker audioMaker;
     [SerializeField] AudioSource audioSource;
     [SerializeField] AIControls aiControls;
@@ -121,10 +122,11 @@ public class RacerCore : MonoBehaviour
     void Start()
     {
         // Initialize Objects and Stats
-        trackManager = GameObject.Find("TrackManager").GetComponent<TrackManager>();
-        rigid = gameObject.GetComponent<Rigidbody>();
+        trackManager = FindAnyObjectByType<TrackManager>();
+        checkManager = FindAnyObjectByType<CheckpointManager>();
+        rigid = GetComponent<Rigidbody>();
 
-        playerRaceControls = gameObject.GetComponent<PlayerRaceControls>();
+        playerRaceControls = GetComponent<PlayerRaceControls>();
         playerUI = GetComponent<PlayerUI>();
         aiControls = GetComponent<AIControls>();
         audioMaker = GetComponentInChildren<AudioMaker>();
@@ -132,14 +134,13 @@ public class RacerCore : MonoBehaviour
         if (playerNum < GameRam.playerCount)
             audioSource.spatialBlend = 0;
         jumpForce.z = speed * 10;
-        lastCheckpoint = firstCheckpoint;
-        nextCheckpoint = firstCheckpoint.GetComponent<Checkpoint>().nextCheck;
-        nextCheckVal = nextCheckpoint.GetComponent<Checkpoint>().value;
+        //lastCheckpoint = firstCheckpoint;
+        //nextCheckpoint = checkManager.checkpoints[1];
+        //nextCheckVal = nextCheckpoint.checkValue;
 
         currentLap = 1;
         liftPosition = GameObject.Find("Lift").transform.position;
 
-        rigid = gameObject.GetComponent<Rigidbody>();
         finished = false;
         //rigid.maxAngularVelocity = 0.05f;
 
@@ -273,9 +274,7 @@ public class RacerCore : MonoBehaviour
             return;
 
         // Get relative velocity.
-        //relativeVelocity = new Vector3(Vector3.Dot(transform.right, rigid.velocity), Vector3.Dot(-transform.up, rigid.velocity), Vector3.Dot(transform.forward, rigid.velocity));
         relativeVelocity = transform.InverseTransformDirection(rigid.linearVelocity);
-        //relVel2 = rigid.GetRelativePointVelocity(transform.TransformPoint(transform.position));
 
         // Slow down player when finished.
         if (finished)
@@ -430,19 +429,19 @@ public class RacerCore : MonoBehaviour
         // Checkpoint
         if (other.gameObject.CompareTag("Checkpoint"))
         {
-            Checkpoint check = other.GetComponent<Checkpoint>();
-            respawnPosition = check.transform.position + check.respawnPositionOffset;
-            respawnRotation = Quaternion.LookRotation(Quaternion.Euler(0, check.respawnRotation, 0) * check.transform.forward, Vector3.up);
-            if (!finished && check.gameObject != lastCheckpoint)
+            //prevCheckIndex = checkIndex;
+            //checkIndex = int.Parse(other.gameObject.name);
+            Checkpoint check = checkManager.GetCheckpoint(other.gameObject.name);
+            respawnPosition = check.position + check.respawnPositionOffset;
+            respawnRotation = Quaternion.Euler(0, check.respawnRotation, 0);
+            //Debug.LogFormat("Player {0} reached check zone {1}.", playerNum, other.gameObject.name);
+            if (!finished)
             {
-                lastCheckpoint = nextCheckpoint;
-                nextCheckpoint = check.nextCheck;
-                nextCheckVal = check.nextCheck.GetComponent<Checkpoint>().value;
-                //if (check.type == Checkpoint.CheckpointType.FinishLine)
-                //{
-                //    Debug.LogFormat("Player {0} crossing finish line on lap {1}/{2}.", playerNum, currentLap, totalLaps);
-                //}
-                if (check.type == Checkpoint.CheckpointType.FinishLine && currentLap >= totalLaps)
+                if (check.type == Checkpoint.CheckpointType.Finish)
+                {
+                    //Debug.LogFormat("Player {0} crossing finish line on lap {1}/{2}.", playerNum, currentLap, totalLaps);
+                }
+                if (check.type == Checkpoint.CheckpointType.Finish && currentLap >= totalLaps)
                 {
                     finalPlace = place;
                     trackManager.Finish(playerNum);
@@ -457,10 +456,10 @@ public class RacerCore : MonoBehaviour
                     playerUI.timerOn = false;
                 }
             }
-            else if (!finished && check.gameObject == lastCheckpoint)
-            {
-                Debug.LogWarning("Wrong direction.");
-            }
+            //if (checkIndex 
+            //{
+            //    Debug.LogWarning("Wrong direction.");
+            //}
 
         }
         // Lift
@@ -468,8 +467,8 @@ public class RacerCore : MonoBehaviour
         {
             Lift lift = other.gameObject.GetComponent<Lift>();
             lift.Cooldown(rigid);
-            lastCheckpoint = firstCheckpoint;
-            nextCheckpoint = firstCheckpoint.GetComponent<Checkpoint>().nextCheck;
+            //lastCheckpoint = firstCheckpoint;
+            //nextCheckpoint = checkManager.checkpoints[1];
             if (playerUI != null && GameRam.gameMode == GameMode.Challenge)
             {
                 playerUI.LapTime(currentLap);
