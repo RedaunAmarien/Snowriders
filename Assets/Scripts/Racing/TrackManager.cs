@@ -9,6 +9,7 @@ using System.Linq;
 using System;
 using UnityEngine.Animations;
 using Unity.Cinemachine;
+//using UnityEngine.UIElements;
 
 [RequireComponent(typeof(TrackBGM))]
 public class TrackManager : MonoBehaviour
@@ -285,7 +286,11 @@ public class TrackManager : MonoBehaviour
             //}
             pCharacterList.Add(GameRam.charForP[i]);
             // Destroy(playerRaceControls[i]);
-            if (GameRam.playerCount != 0 && i != 0) Destroy(playerUI[i]);
+            if (GameRam.playerCount != 0 && i != 0)
+            {
+                Destroy(playerUI[i]);
+                Destroy(aiControls[i].GetComponent<UnityEngine.UIElements.UIDocument>());
+            }
         }
 
         for (int i = 0; i < 4; i++)

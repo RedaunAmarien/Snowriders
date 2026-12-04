@@ -1,0 +1,27 @@
+:root {
+}
+
+.unity-label {
+    font-size: 64px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=2230732570650464555&guid=7106556abc7d8bc468a6af6d00bf9774&type=3#NotInter-Regular");
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgb(0, 0, 0);
+    text-shadow: 2px 4px 4px rgb(0, 0, 0);
+    margin-top: 8px;
+    margin-right: 8px;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+}
+
+.hidden {
+}
+
+.sprite {
+}

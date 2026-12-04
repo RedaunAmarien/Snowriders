@@ -1,33 +1,31 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.EventSystems;
-using TMPro;
 using Unity.Cinemachine;
+using UnityEngine.UIElements;
 
+[RequireComponent(typeof(UIDocument))]
 public class PlayerUI : MonoBehaviour
 {
-
     // UI Section
     //public int playerNum;
     public float camRotSpeed;
     public Vector3 camAngle, camOffset, revCamOffset;
     public float camSmoothTime;
     public Canvas canvas;
-    public TextMeshProUGUI lapText, coinText, shotsText, trickText, timeText, lapTimeDisplay, placementText;
+    //public TextMeshProUGUI lapText, coinText, shotsText, trickText, timeText, lapTimeDisplay, placementText;
     //public GameObject reverseView;
     //public RenderTexture[] reverseViews;
     public Color[] placementColor;
     public System.TimeSpan[] lapTime;
     public System.TimeSpan lapStartTime;
     public bool timerOn, paused;
-    public Image blueItem, redItem;
+    VisualElement blueItem, redItem;
     public GameObject pauseMenu, pauseResume, finishGraphic;
     public EventSystem events;
     public StandaloneInputModule inputMod;
-    public GameObject itemDisplay;
+    VisualElement itemDisplay;
     public bool isReversed;
     public Camera playerCamera;
     public CinemachineCamera forwardVCam;
@@ -38,8 +36,30 @@ public class PlayerUI : MonoBehaviour
     // CourseControl corCon;
     //public Camera reverseCam;
 
+    // UI Toolkit Upgrade
+    UIDocument uiDoc;
+    VisualElement root;
+    Label lapText;
+    Label coinText;
+    Label shotsText;
+    Label trickText;
+    Label timeText;
+    Label lapTimeDisplay;
+    Label placementText;
+
     void Start()
     {
+        uiDoc = GetComponent<UIDocument>();
+        root = uiDoc.rootVisualElement;
+        lapText = root.Q<Label>("Lap");
+        coinText = root.Q<Label>("Coins");
+        timeText = root.Q<Label>("Timer");
+        placementText = root.Q<Label>("Placement");
+        itemDisplay = root.Q<VisualElement>("ItemGroup");
+        blueItem = root.Q<VisualElement>("BlueItem");
+        redItem = root.Q<VisualElement>("RedItem");
+        shotsText = root.Q<Label>("RedItemCount");
+
         // Find objects.
         racerCore = GetComponent<RacerCore>();
         playerCamera = GameObject.Find("PlayerCam" + racerCore.playerNum).GetComponent<Camera>();
@@ -54,9 +74,9 @@ public class PlayerUI : MonoBehaviour
         lapTime = new System.TimeSpan[racerCore.totalLaps];
 
         if (GameRam.gameMode == GameMode.Challenge)
-            placementText.gameObject.SetActive(false);
+            placementText.text = string.Empty;
         if (!GameRam.itemsOn)
-            itemDisplay.SetActive(false);
+            itemDisplay.AddToClassList("hidden");
 
         //Are these canvas assignments correct??
         canvas.worldCamera = playerCamera.GetComponent<Camera>();
@@ -108,37 +128,39 @@ public class PlayerUI : MonoBehaviour
             if (racerCore.place == 1)
             {
                 placementText.text = "1<sup>st</sup>";
-                placementText.fontSize = 200;
-                placementText.color = placementColor[0];
+                placementText.style.fontSize = 200;
+                placementText.style.color = placementColor[0];
             }
             if (racerCore.place == 2)
             {
                 placementText.text = "2<sup>nd</sup>";
-                placementText.fontSize = 175;
-                placementText.color = placementColor[1];
+                placementText.style.fontSize = 175;
+                placementText.style.color = placementColor[1];
             }
             if (racerCore.place == 3)
             {
                 placementText.text = "3<sup>rd</sup>";
-                placementText.fontSize = 150;
-                placementText.color = placementColor[2];
+                placementText.style.fontSize = 150;
+                placementText.style.color = placementColor[2];
             }
             if (racerCore.place == 4)
             {
                 placementText.text = "4<sup>th</sup>";
-                placementText.fontSize = 130;
-                placementText.color = placementColor[3];
+                placementText.style.fontSize = 130;
+                placementText.style.color = placementColor[3];
             }
-            if (racerCore.weaponAmmo <= 0) shotsText.text = "";
-            else shotsText.text = racerCore.weaponAmmo.ToString();
+            if (racerCore.weaponAmmo <= 0)
+                shotsText.text = string.Empty;
+            else
+                shotsText.text = racerCore.weaponAmmo.ToString("N0");
             timeText.text = racerCore.trackManager.printTimer;
         }
 
         else finishGraphic.SetActive(true);
 
         // Update collectItem and weapon displays.
-        blueItem.sprite = itemSprite[(int)racerCore.currentItem];
-        redItem.sprite = weaponSprite[(int)racerCore.currentWeapon];
+        blueItem.style.backgroundImage = new(itemSprite[(int)racerCore.currentItem]);
+        redItem.style.backgroundImage = new(weaponSprite[(int)racerCore.currentWeapon]);
     }
 
     public void ReverseCams()
@@ -184,31 +206,31 @@ public class PlayerUI : MonoBehaviour
         }
     }
 
-    public IEnumerator TrickComplete(int total)
-    {
-        TextMeshProUGUI textBox = Instantiate(trickText, new Vector2(0, 0), Quaternion.Euler(0, 0, 0), canvas.gameObject.transform);
-        textBox.rectTransform.localPosition = new Vector3(0, 0, 0);
-        textBox.rectTransform.localEulerAngles = new Vector3(0, 0, 0);
-        textBox.text = string.Format("Trick! +{0}", total);
-        yield return new WaitForSeconds(1.5f);
-        Destroy(textBox.gameObject);
-    }
+    //public IEnumerator TrickComplete(int total)
+    //{
+    //    //TextMeshProUGUI textBox = Instantiate(trickText, new Vector2(0, 0), Quaternion.Euler(0, 0, 0), canvas.gameObject.transform);
+    //    //textBox.rectTransform.localPosition = new Vector3(0, 0, 0);
+    //    //textBox.rectTransform.localEulerAngles = new Vector3(0, 0, 0);
+    //    //textBox.text = string.Format("Trick! +{0}", total);
+    //    //yield return new WaitForSeconds(1.5f);
+    //    //Destroy(textBox.gameObject);
+    //}
 
-    public void LapTime(int lap)
-    {
-        TextMeshProUGUI textBox = Instantiate(lapTimeDisplay, new Vector3(0, 0, 0), Quaternion.Euler(0, 0, 0), timeText.gameObject.transform);
-        textBox.rectTransform.anchoredPosition3D = new Vector3(0, -50 * lap, 0);
-        textBox.rectTransform.localEulerAngles = new Vector3(0, 0, 0);
-        System.TimeSpan newLapTime = racerCore.trackManager.totalTime;
-        if (lap == 1)
-        {
-            lapTime[lap - 1] = newLapTime;
-        }
-        else
-        {
-            lapTime[lap - 1] = newLapTime - lapStartTime;
-        }
-        textBox.text = string.Format("{0:d2}:{1:d2}.{2:d2} Lap {3}", lapTime[lap - 1].Minutes, lapTime[lap - 1].Seconds, lapTime[lap - 1].Milliseconds / 10, lap);
-        lapStartTime = newLapTime;
-    }
+    //public void LapTime(int lap)
+    //{
+    //    //TextMeshProUGUI textBox = Instantiate(lapTimeDisplay, new Vector3(0, 0, 0), Quaternion.Euler(0, 0, 0), timeText.gameObject.transform);
+    //    textBox.rectTransform.anchoredPosition3D = new Vector3(0, -50 * lap, 0);
+    //    textBox.rectTransform.localEulerAngles = new Vector3(0, 0, 0);
+    //    System.TimeSpan newLapTime = racerCore.trackManager.totalTime;
+    //    if (lap == 1)
+    //    {
+    //        lapTime[lap - 1] = newLapTime;
+    //    }
+    //    else
+    //    {
+    //        lapTime[lap - 1] = newLapTime - lapStartTime;
+    //    }
+    //    textBox.text = string.Format("{0:d2}:{1:d2}.{2:d2} Lap {3}", lapTime[lap - 1].Minutes, lapTime[lap - 1].Seconds, lapTime[lap - 1].Milliseconds / 10, lap);
+    //    lapStartTime = newLapTime;
+    //}
 }

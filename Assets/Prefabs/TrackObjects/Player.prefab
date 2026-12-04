@@ -578,7 +578,7 @@ MonoBehaviour:
   coins: 0
   splineLength: 0
   liftPosition: {x: 0, y: 0, z: 0}
-  distanceToLift: 0
+  checkpointProgress: 0
   distanceFromSpline: 0
   nearestSplinePoint:
     x: 0
@@ -624,8 +624,9 @@ MonoBehaviour:
   animator: {fileID: 4079147485254934116}
   playerStartPoint: {fileID: 0}
   checkManager: {fileID: 0}
-  checkIndex: 0
+  currentCheckpointIndex: 0
   prevCheckIndex: 0
+  currentCheckValue: 0
   audioMaker: {fileID: 0}
   audioSource: {fileID: 0}
   aiControls: {fileID: 0}
@@ -727,15 +728,6 @@ MonoBehaviour:
   revCamOffset: {x: 0, y: 1.5, z: 10}
   camSmoothTime: 0.065
   canvas: {fileID: 5958155256459766273}
-  lapText: {fileID: 7242763777282052072}
-  coinText: {fileID: 6296771111091964902}
-  shotsText: {fileID: 2924419195358977134}
-  trickText: {fileID: 7251547688080924868, guid: b18da5b1bedb2db47bb27531e59fe065,
-    type: 3}
-  timeText: {fileID: 7342945894562691575}
-  lapTimeDisplay: {fileID: -8396574905582352123, guid: 000885028167a3d42ae35496100d7c0c,
-    type: 3}
-  placementText: {fileID: 7513154136335170261}
   placementColor:
   - {r: 1, g: 0.89419824, b: 0.023584902, a: 1}
   - {r: 0.82444817, g: 0.9150943, b: 0.9129764, a: 1}
@@ -743,14 +735,11 @@ MonoBehaviour:
   - {r: 0.3584906, g: 0.3584906, b: 0.3584906, a: 0.70980394}
   timerOn: 0
   paused: 0
-  blueItem: {fileID: 5774707679568921353}
-  redItem: {fileID: 5774481974919207163}
   pauseMenu: {fileID: 5673716789352668796}
   pauseResume: {fileID: 1330460470570241440}
   finishGraphic: {fileID: 307439488639329585}
   events: {fileID: 0}
   inputMod: {fileID: 0}
-  itemDisplay: {fileID: 5886455118773671869}
   isReversed: 0
   playerCamera: {fileID: 0}
   forwardVCam: {fileID: 0}
@@ -6347,7 +6336,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3105741446664252539
 RectTransform:
   m_ObjectHideFlags: 0
@@ -16182,7 +16171,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3683205143363877095
 RectTransform:
   m_ObjectHideFlags: 0
@@ -21302,7 +21291,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8027966912120938438
 RectTransform:
   m_ObjectHideFlags: 0
@@ -22006,7 +21995,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5956782841692981219
 RectTransform:
   m_ObjectHideFlags: 0
@@ -22201,10 +22190,10 @@ RectTransform:
   - {fileID: 5956311119379355971}
   m_Father: {fileID: 5956782841692981219}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 192, y: 0}
+  m_SizeDelta: {x: 192, y: 108}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &5954704239732277703
 CanvasRenderer:
@@ -22277,10 +22266,10 @@ RectTransform:
   - {fileID: 5957020878898360881}
   m_Father: {fileID: 5956782841692981219}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 192, y: 0}
+  m_SizeDelta: {x: 192, y: 108}
   m_Pivot: {x: 1, y: 1}
 --- !u!222 &5953763652204809945
 CanvasRenderer:
@@ -22337,7 +22326,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5957003002115158319
 RectTransform:
   m_ObjectHideFlags: 0
@@ -27399,7 +27388,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3763456094560283894
 RectTransform:
   m_ObjectHideFlags: 0

@@ -179,8 +179,8 @@ public class RacerCore : MonoBehaviour
 
         // Become character.
         headSprite.sprite = character.charSprite;
-        if (playerNum < GameRam.playerCount)
-            headSprite.gameObject.SetActive(false);
+        //if (playerNum < GameRam.playerCount)
+        //    headSprite.gameObject.SetActive(false);
 
         //Speed: Max 18, Min 15.
         speed = Mathf.LerpUnclamped(15, 18, (character.speed + board.speed) / 10f);
@@ -366,7 +366,8 @@ public class RacerCore : MonoBehaviour
                 {
                     coins += totalTrickGain;
                     audioMaker.Play("trickwin");
-                    if (playerUI != null) StartCoroutine(playerUI.TrickComplete(totalTrickGain));
+                    //if (playerUI != null)
+                    //    StartCoroutine(playerUI.TrickComplete(totalTrickGain));
                 }
             }
             if (grabbing || tricking)
@@ -445,8 +446,8 @@ public class RacerCore : MonoBehaviour
                         trackManager.Finish(playerNum);
                         if (playerUI != null)
                         {
-                            if (GameRam.gameMode == GameMode.Challenge)
-                                playerUI.LapTime(currentLap);
+                            //if (GameRam.gameMode == GameMode.Challenge)
+                                //playerUI.LapTime(currentLap);
                             playerUI.finished = true;
                         }
                         aiControls.finished = true;
@@ -823,7 +824,7 @@ public class RacerCore : MonoBehaviour
 
         if (playerUI != null && GameRam.gameMode == GameMode.Challenge)
         {
-            playerUI.LapTime(currentLap);
+            //playerUI.LapTime(currentLap);
         }
         boostOn = false;
         if (aiControls != null)
