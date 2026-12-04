@@ -18,30 +18,9 @@ public class CheckpointManager : MonoBehaviour
     {
         triggerZones.Clear();
         meshHolders.Clear();
-        if (meshHoldPrefab)
-        {
-            for (int i = 0; i < checkpoints.Count; i++)
-            {
-                for (int j = 0; j < checkpoints[i].nextUp.Length; j++)
-                {
-                    string currentName = string.Format("{0}, {1}", i.ToString(), j.ToString());
-                    if (transform.Find(currentName))
-                    {
-                        meshHolders.Insert(i, transform.Find(currentName).gameObject);
-                    }
-                    else
-                    {
-                        GameObject obj = GameObject.Instantiate(meshHoldPrefab, /*checkpoints[i].position, Quaternion.Euler(0, checkpoints[i].rotationY, 0),*/ transform);
-                        obj.name = currentName;
-                        meshHolders.Add(obj);
-                    }
-                }
-            }
-        }
+        if (!meshHoldPrefab)
+            return;
 
-        //Mesh fullMesh = new();
-        //fullMesh.vertices = new Vector3[8 * checkpoints.Count];
-        //List<int> allIndices = new();
         for (int i = 0; i < checkpoints.Count; i++)
         {
             for (int j = 0; j < checkpoints[i].nextUp.Length; j++)
@@ -49,8 +28,22 @@ public class CheckpointManager : MonoBehaviour
                 if (checkpoints[i].nextUp[j] == 0)
                     break;
 
-                Mesh newMesh = new();
-                newMesh.vertices = new Vector3[8];
+                string currentName = string.Format("{0},{1}", i.ToString(), j.ToString());
+                if (transform.Find(currentName))
+                {
+                    meshHolders.Add(transform.Find(currentName).gameObject);
+                }
+                else
+                {
+                    GameObject obj = GameObject.Instantiate(meshHoldPrefab, /*checkpoints[i].position, Quaternion.Euler(0, checkpoints[i].rotationY, 0),*/ transform);
+                    obj.name = currentName;
+                    meshHolders.Add(obj);
+                }
+
+                Mesh newMesh = new()
+                {
+                    vertices = new Vector3[8]
+                };
                 List<Vector3> verts = new()
                 {
                     checkpoints[i].WorldCorner(0),
@@ -68,29 +61,29 @@ public class CheckpointManager : MonoBehaviour
                     //new(checkpoints[i+1].CornerB.x, checkpoints[i+1].CornerA.y, checkpoints[i+1].CornerB.z),
                 };
                 List<int> indices = new()
-            {
-                // Clockwise
-                0,1,2,3,
-                7,6,5,4,
-                4,5,1,0,
-                3,2,6,7,
-                2,1,5,6,
-                0,3,7,4,
+                {
+                    // Clockwise
+                    0,1,2,3,
+                    7,6,5,4,
+                    4,5,1,0,
+                    3,2,6,7,
+                    2,1,5,6,
+                    0,3,7,4,
 
-                // Counter-Clockwise
-                //3,2,1,0,
-                //4,5,6,7,
-                //0,1,5,4,
-                //7,6,2,3,
-                //6,5,1,2,
-                //4,7,3,0
-            };
+                    // Counter-Clockwise
+                    //3,2,1,0,
+                    //4,5,6,7,
+                    //0,1,5,4,
+                    //7,6,2,3,
+                    //6,5,1,2,
+                    //4,7,3,0
+                };
                 newMesh.SetVertices(verts);
                 newMesh.SetIndices(indices, MeshTopology.Quads, 0);
                 newMesh.RecalculateBounds();
                 newMesh.MarkModified();
                 newMesh.UploadMeshData(true);
-                newMesh.name = string.Format("Trigger Mesh {0} > {1}", i, checkpoints[i].nextUp[j]);
+                newMesh.name = string.Format("CheckZone {0} => {1}", i, checkpoints[i].nextUp[j]);
 
                 triggerZones.Add(newMesh);
 
@@ -103,7 +96,7 @@ public class CheckpointManager : MonoBehaviour
                 //    allIndices.AddRange(tri);
                 //}
 
-                MeshCollider coll = meshHolders[i].GetComponent<MeshCollider>();
+                MeshCollider coll = meshHolders[^1].GetComponent<MeshCollider>();
                 //obj.transform.SetPositionAndRotation(checkpoints[i].position, Quaternion.Euler(0, checkpoints[i].rotationY, 0));
                 coll.sharedMesh = newMesh;
                 coll.convex = true;
@@ -118,9 +111,35 @@ public class CheckpointManager : MonoBehaviour
         //fullMesh.UploadMeshData(true);
     }
 
+    public void ClearValues()
+    {
+        for (int i = 0; i < checkpoints.Count; i++)
+        {
+            checkpoints[i].checkValue = -1;
+        }
+    }
+
+    public void DefaultValues()
+    {
+        for (int i = 0; i < checkpoints.Count; i++)
+        {
+            if (i == 0)
+                checkpoints[i].checkValue = 0;
+            for (int j = 0; j < checkpoints[i].nextUp.Length; j++)
+            {
+                checkpoints[checkpoints[i].nextUp[j]].checkValue = checkpoints[i].checkValue + 1;
+            }
+        }
+    }
+
     public Checkpoint GetCheckpoint(string name)
     {
         return checkpoints[int.Parse(name.Split(',')[0])];
+    }
+
+    public Checkpoint GetCheckpoint(int index)
+    {
+        return checkpoints[index];
     }
 }
 

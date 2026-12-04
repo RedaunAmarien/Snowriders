@@ -2263,135 +2263,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 693019636}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &745576983
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 745576985}
-  - component: {fileID: 745576984}
-  m_Layer: 0
-  m_Name: BGM
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!82 &745576984
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 745576983}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 0b2037d24088d8e419d3fdcdb19e3a41, type: 3}
-  m_PlayOnAwake: 1
-  m_Volume: 0.75
-  m_Pitch: 1
-  Loop: 1
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
---- !u!4 &745576985
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 745576983}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &778584047
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4101,219 +3972,274 @@ MonoBehaviour:
   - <Position>k__BackingField: {x: -104.22476, y: 60.646126, z: -52.28075}
     <Radius>k__BackingField: 1.8591843
     <NextUp>k__BackingField: 01000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: -94, y: 60, z: -52}
     <Radius>k__BackingField: 2.9868507
     <NextUp>k__BackingField: 02000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: -76, y: 56.5, z: -52}
     <Radius>k__BackingField: 3.0700455
     <NextUp>k__BackingField: 03000000
+    nextUpChances: []
     beforeJump: 1
   - <Position>k__BackingField: {x: -62.196293, y: 49.21966, z: -51.931995}
     <Radius>k__BackingField: 2.9626312
     <NextUp>k__BackingField: 04000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: -48.231567, y: 47.69759, z: -48.94119}
     <Radius>k__BackingField: 3.1238937
     <NextUp>k__BackingField: 05000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: -37, y: 46, z: -40.5}
     <Radius>k__BackingField: 2.6879654
     <NextUp>k__BackingField: 06000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: -31, y: 43.5, z: -18}
     <Radius>k__BackingField: 2.769596
     <NextUp>k__BackingField: 07000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: -25, y: 42, z: -2.5}
     <Radius>k__BackingField: 2.874146
     <NextUp>k__BackingField: 08000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: -9.5, y: 40, z: 9}
     <Radius>k__BackingField: 3.4892378
     <NextUp>k__BackingField: 09000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 3.5, y: 39, z: 10.5}
     <Radius>k__BackingField: 3.629406
     <NextUp>k__BackingField: 0a000000
+    nextUpChances: []
     beforeJump: 1
   - <Position>k__BackingField: {x: 13, y: 33.5, z: 11}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 0b000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 30.5, y: 28, z: 10.5}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 0c000000
+    nextUpChances: []
     beforeJump: 1
   - <Position>k__BackingField: {x: 41.5, y: 21, z: 10.5}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 0d000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 54.5, y: 20.5, z: 9.5}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 0e000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 67, y: 20, z: 2}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 0f000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 72, y: 19, z: -10}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 10000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 71.5, y: 18, z: -23}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 11000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 67, y: 17.5, z: -30.5}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 12000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 58, y: 17, z: -38}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 13000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 45.5, y: 16, z: -40}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 14000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 32, y: 15.5, z: -35.5}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 15000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 25.5, y: 14.5, z: -26}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 16000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 22, y: 13.5, z: -14}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 17000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 22, y: 12, z: -0.5}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 18000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 22, y: 10, z: 14.5}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 19000000
+    nextUpChances: []
     beforeJump: 1
   - <Position>k__BackingField: {x: 22, y: 5, z: 23}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 1a000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 22.5, y: 1.5, z: 36}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 1b000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 22.5, y: -4, z: 51.5}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 1c000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 23, y: -6, z: 64}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 1d000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 18.5, y: -7, z: 75}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 1e000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 11, y: -8, z: 84}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 1f000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 0.5, y: -9.5, z: 89.5}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 20000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: -5.5, y: -10, z: 90}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 21000000
+    nextUpChances: []
     beforeJump: 1
   - <Position>k__BackingField: {x: -21, y: -17.5, z: 90}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 22000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: -32, y: -19, z: 88}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 23000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: -43.5, y: -20, z: 81.5}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 24000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: -50.5, y: -21.5, z: 69.5}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 25000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: -52, y: -24, z: 52}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 26000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: -51.5, y: -29, z: 20}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 27000000
+    nextUpChances: []
     beforeJump: 1
   - <Position>k__BackingField: {x: -51.5, y: -35.5, z: 5.5}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 28000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: -51.5, y: -38, z: -10.5}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 29000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: -42.5, y: -40.5, z: -24.5}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 2a000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: -25.5, y: -42.5, z: -28.5}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 2b000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: -15.5, y: -44, z: -24}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 2c000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: -3.5, y: -45.5, z: -24}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 2d000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 11.5, y: -47, z: -28}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 2e000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 29, y: -48.5, z: -27.5}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 2f000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 63, y: -51, z: -26}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 30000000
+    nextUpChances: []
     beforeJump: 1
   - <Position>k__BackingField: {x: 72, y: -61.5, z: -28.5}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 31000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 121.5, y: -66.5, z: -27.5}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 32000000
+    nextUpChances: []
     beforeJump: 1
   - <Position>k__BackingField: {x: 130.5, y: -80.5, z: -28}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 33000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 180, y: -83.5, z: -27.5}
     <Radius>k__BackingField: 5
     <NextUp>k__BackingField: 34000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 204.08846, y: -84.33319, z: -27.051664}
     <Radius>k__BackingField: 2.9644318
     <NextUp>k__BackingField: 35000000
+    nextUpChances: []
     beforeJump: 0
   - <Position>k__BackingField: {x: 218.46034, y: -84.33319, z: -22.849628}
     <Radius>k__BackingField: 0.82670593
     <NextUp>k__BackingField: 00000000
+    nextUpChances: []
     beforeJump: 0
+  startWaypoint: 0
 --- !u!1001 &982696374
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8066,7 +7992,6 @@ SceneRoots:
   m_Roots:
   - {fileID: 1998185396}
   - {fileID: 502659761}
-  - {fileID: 745576985}
   - {fileID: 670569215}
   - {fileID: 1420388456}
   - {fileID: 7968934870523713830}

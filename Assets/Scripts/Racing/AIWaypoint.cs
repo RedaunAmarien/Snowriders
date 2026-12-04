@@ -13,6 +13,7 @@ public struct AIWaypoint
 
     [field:SerializeField]
     public int[] NextUp { get; set; }
+    public float[] nextUpChances;
 
     public bool beforeJump;
 }

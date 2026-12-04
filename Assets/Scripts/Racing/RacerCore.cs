@@ -31,7 +31,7 @@ public class RacerCore : MonoBehaviour
     public int coins;
     public float splineLength;
     public Vector3 liftPosition;
-    public float distanceToLift;
+    public float checkpointProgress;
     public float distanceFromSpline;
     public Unity.Mathematics.float3 nearestSplinePoint;
     public float nearestSplineTime;
@@ -87,8 +87,9 @@ public class RacerCore : MonoBehaviour
     public Transform playerStartPoint;
     public NavMeshPath navPath;
     [SerializeField] CheckpointManager checkManager;
-    [SerializeField] int checkIndex;
+    [SerializeField] int currentCheckpointIndex;
     [SerializeField] int prevCheckIndex;
+    [SerializeField] int currentCheckValue;
     [SerializeField] AudioMaker audioMaker;
     [SerializeField] AudioSource audioSource;
     [SerializeField] AIControls aiControls;
@@ -116,7 +117,7 @@ public class RacerCore : MonoBehaviour
     Rigidbody rigid;
     bool initialized;
     bool replayCamOn;
-    float timer = 0;
+    //float timer = 0;
 
     public static event Action<int> tripleStop;
 
@@ -150,6 +151,7 @@ public class RacerCore : MonoBehaviour
         currentItem = ItemProjectile.ItemType.None;
         weaponAmmo = 0;
         coins = 0;
+        checkpointProgress = 0;
 
         replayCamOn = true;
 
@@ -230,15 +232,23 @@ public class RacerCore : MonoBehaviour
             currentWeapon = ItemProjectile.WeaponType.None;
         }
 
-        //Update Navigation Timer
-        timer += Time.deltaTime;
-        if (timer > 0.125f)
-        {
-            UpdateNav();
-            timer = 0;
-        }
+        // Update Checkpoint Distance for Placementpublic static float GetPercentageAlong(Vector3 a, Vector3 b, Vector3 c)
 
-        //Update status timers.
+        Vector3 a = checkManager.checkpoints[currentCheckpointIndex].position;
+        Vector3 b = checkManager.checkpoints[checkManager.checkpoints[currentCheckpointIndex].nextUp[0]].position;
+        var ab = b - a;
+        var ac = transform.position - a;
+        checkpointProgress = Vector3.Dot(ac, ab) / ab.sqrMagnitude;
+
+        // Update Navigation Timer
+        //timer += Time.deltaTime;
+        //if (timer > 0.125f)
+        //{
+        //    UpdateNav();
+        //    timer = 0;
+        //}
+
+        // Update status timers.
         if (statusTimer > 0)
         {
             statusTimer -= Time.deltaTime;
@@ -249,25 +259,25 @@ public class RacerCore : MonoBehaviour
         }
     }
 
-    void UpdateNav()
-    {
-        //NavMesh
-        if (NavMesh.CalculatePath(transform.position, liftPosition, NavMesh.AllAreas, navPath))
-        {
-            distanceToLift = Vector3.Distance(transform.position, navPath.corners[1]);
-            for (int i = 1; i < navPath.corners.Length - 1; i++)
-            {
-                Debug.DrawLine(navPath.corners[i], navPath.corners[i + 1], Color.magenta, 0.25f);
-                distanceToLift += Vector3.Distance(navPath.corners[i], navPath.corners[i + 1]);
-            }
-        }
+    //void UpdateNav()
+    //{
+    //    // NavMesh
+    //    if (NavMesh.CalculatePath(transform.position, liftPosition, NavMesh.AllAreas, navPath))
+    //    {
+    //        lapProgress = Vector3.Distance(transform.position, navPath.corners[1]);
+    //        for (int i = 1; i < navPath.corners.Length - 1; i++)
+    //        {
+    //            Debug.DrawLine(navPath.corners[i], navPath.corners[i + 1], Color.magenta, 0.25f);
+    //            lapProgress += Vector3.Distance(navPath.corners[i], navPath.corners[i + 1]);
+    //        }
+    //    }
 
-        ////Spline
-        //await Awaitable.BackgroundThreadAsync();
-        //distanceFromSpline = SplineUtility.GetNearestPoint(aiSplinePath, transform.position, out nearestSplinePoint, out nearestSplineTime, 2, 2);
-        //distanceToLift = splineLength - nearestSplineTime * splineLength;
-        //await Awaitable.MainThreadAsync();
-    }
+    //    //// Spline
+    //    //await Awaitable.BackgroundThreadAsync();
+    //    //distanceFromSpline = SplineUtility.GetNearestPoint(aiSplinePath, transform.position, out nearestSplinePoint, out nearestSplineTime, 2, 2);
+    //    //lapProgress = splineLength - nearestSplineTime * splineLength;
+    //    //await Awaitable.MainThreadAsync();
+    //}
 
     void FixedUpdate()
     {
@@ -344,18 +354,6 @@ public class RacerCore : MonoBehaviour
         }
     }
 
-    //void LateUpdate()
-    //{
-    //    if (!initialized)
-    //        return;
-
-    //    transform.localEulerAngles = new Vector3(transform.localEulerAngles.x, transform.localEulerAngles.y, 0);
-    //    if (Mathf.Abs(rigid.rotation.eulerAngles.x) > 60)
-    //    {
-    //        transform.localEulerAngles = new Vector3(0, transform.localEulerAngles.y, transform.localEulerAngles.z);
-    //    }
-    //}
-
     void OnCollisionEnter(Collision other)
     {
         if (other.gameObject.CompareTag("Track") || other.gameObject.CompareTag("OutofBounds"))
@@ -416,7 +414,7 @@ public class RacerCore : MonoBehaviour
         if (other.gameObject.CompareTag("Track") || other.gameObject.CompareTag("OutofBounds"))
         {
             grounded = false;
-            animator.SetBool("Grounded", false);
+            animator.SetBool(Animator.StringToHash("Grounded"), false);
         }
     }
 
@@ -430,52 +428,49 @@ public class RacerCore : MonoBehaviour
         // Checkpoint
         if (other.gameObject.CompareTag("Checkpoint"))
         {
-            //prevCheckIndex = checkIndex;
-            //checkIndex = int.Parse(other.gameObject.name);
-            Checkpoint check = checkManager.GetCheckpoint(other.gameObject.name);
-            respawnPosition = check.position + check.respawnPositionOffset;
-            respawnRotation = Quaternion.Euler(0, check.respawnRotation, 0);
+            prevCheckIndex = currentCheckpointIndex;
+            currentCheckpointIndex = int.Parse(other.gameObject.name.Split(',')[0]);
+            Checkpoint chkpnt = checkManager.checkpoints[currentCheckpointIndex];
+            respawnPosition = chkpnt.position + chkpnt.respawnPositionOffset;
+            respawnRotation = Quaternion.Euler(0, chkpnt.respawnRotation, 0);
             //Debug.LogFormat("Player {0} reached check zone {1}.", playerNum, other.gameObject.name);
             if (!finished)
             {
-                if (check.type == Checkpoint.CheckpointType.Finish)
+                if (chkpnt.type == Checkpoint.CheckpointType.Finish)
                 {
-                    //Debug.LogFormat("Player {0} crossing finish line on lap {1}/{2}.", playerNum, currentLap, totalLaps);
-                }
-                if (check.type == Checkpoint.CheckpointType.Finish && currentLap >= totalLaps)
-                {
-                    finalPlace = place;
-                    trackManager.Finish(playerNum);
-                    if (playerUI != null)
+                    Debug.LogFormat("Player {0} crossing finish line on lap {1}/{2}.", playerNum, currentLap, totalLaps);
+                    if (currentLap >= totalLaps)
                     {
-                        if (GameRam.gameMode == GameMode.Challenge)
-                            playerUI.LapTime(currentLap);
-                        playerUI.finished = true;
+                        finalPlace = place;
+                        trackManager.Finish(playerNum);
+                        if (playerUI != null)
+                        {
+                            if (GameRam.gameMode == GameMode.Challenge)
+                                playerUI.LapTime(currentLap);
+                            playerUI.finished = true;
+                        }
+                        aiControls.finished = true;
+                        finished = true;
+                        playerUI.timerOn = false;
                     }
-                    aiControls.finished = true;
-                    finished = true;
-                    playerUI.timerOn = false;
                 }
             }
-            //if (checkIndex 
-            //{
-            //    Debug.LogWarning("Wrong direction.");
-            //}
-
+            if (chkpnt.checkValue != -1)
+            {
+                if (chkpnt.checkValue < currentCheckValue && chkpnt.checkValue != 0)
+                {
+                    Debug.LogWarning("Wrong direction.");
+                }
+                else
+                {
+                    currentCheckValue = chkpnt.checkValue;
+                }
+            }
         }
         // Lift
         if (other.gameObject.CompareTag("Lift"))
         {
-            Lift lift = other.gameObject.GetComponent<Lift>();
-            lift.Cooldown(rigid);
-            //lastCheckpoint = firstCheckpoint;
-            //nextCheckpoint = checkManager.checkpoints[1];
-            if (playerUI != null && GameRam.gameMode == GameMode.Challenge)
-            {
-                playerUI.LapTime(currentLap);
-            }
-            boostOn = false;
-            if (aiControls != null) aiControls.NewLap();
+            NewLap(other.gameObject.GetComponent<Lift>());
         }
         // Coin
         if (other.gameObject.CompareTag("Coin"))
@@ -819,6 +814,22 @@ public class RacerCore : MonoBehaviour
             StartCoroutine(Wealth());
     }
 
+    void NewLap(Lift lift)
+    {
+        lift.LiftPlayer(rigid);
+        prevCheckIndex = currentCheckpointIndex;
+        currentCheckpointIndex = 0;
+        currentCheckValue = checkManager.checkpoints[currentCheckpointIndex].checkValue;
+
+        if (playerUI != null && GameRam.gameMode == GameMode.Challenge)
+        {
+            playerUI.LapTime(currentLap);
+        }
+        boostOn = false;
+        if (aiControls != null)
+            aiControls.NewLap();
+    }
+
     // Physics Functions.
     public void Jump()
     {
@@ -1046,7 +1057,7 @@ public class RacerCore : MonoBehaviour
         if (i != playerNum)
             Trip();
     }
-    
+
     // Get affected by Red Weapons.
     void Ice()
     {
@@ -1246,4 +1257,9 @@ public class RacerCore : MonoBehaviour
     //    Gizmos.color = Color.red;
     //    Gizmos.DrawWireSphere(rigid.centerOfMass, 0.25f);
     //}
+
+    public PlayerPosition GetPositionValues()
+    {
+        return new(playerNum, currentLap, isOnLift, currentCheckValue, currentCheckpointIndex, checkpointProgress, finished);
+    }
 }

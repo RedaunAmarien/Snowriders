@@ -212,7 +212,7 @@ public class AIControls : MonoBehaviour
         }
         else
         {
-            if (racerCore.distanceToLift < 15)
+            if (racerCore.checkpointProgress < 15)
             {
                 target = racerCore.liftPosition;
             }
@@ -225,11 +225,15 @@ public class AIControls : MonoBehaviour
         return target;
     }
 
-    void FindNextWaypoint()
+    bool FindNextWaypoint()
     {
+        if (aIPath.waypoints[nextWaypointIndex].NextUp[0] == 0)
+            return false;
+
         waypointOffset = Random.insideUnitCircle;
         previousWaypointIndex = nextWaypointIndex;
         nextWaypointIndex = aIPath.waypoints[previousWaypointIndex].NextUp[Random.Range(0, aIPath.waypoints[previousWaypointIndex].NextUp.Length)];
+        return true;
     }
 
     //void SwitchWaypoint()
@@ -286,7 +290,8 @@ public class AIControls : MonoBehaviour
         if (isNotAI)
             return;
 
-        //nextWaypoint = startWaypoint;
+        previousWaypointIndex = aIPath.startWaypoint;
+        nextWaypointIndex = aIPath.waypoints[previousWaypointIndex].NextUp[0];
         splinePoint = 0;
     }
 

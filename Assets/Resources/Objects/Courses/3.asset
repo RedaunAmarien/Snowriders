@@ -33,3 +33,5 @@ MonoBehaviour:
   preview: {fileID: 0}
   hiddenInStoryMode: 0
   hiddenInBattleMode: 0
+  bgmIntro: {fileID: 0}
+  bgmMain: {fileID: 8300000, guid: 267612f90eb756d4f94cf22d75e7b22e, type: 3}

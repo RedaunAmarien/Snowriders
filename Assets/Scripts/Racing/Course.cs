@@ -22,4 +22,6 @@ public class Course : ScriptableObject
     public Texture2D preview;
     public bool hiddenInStoryMode;
     public bool hiddenInBattleMode;
+    public AudioClip bgmIntro;
+    public AudioClip bgmMain;
 }

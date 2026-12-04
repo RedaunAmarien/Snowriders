@@ -17,7 +17,7 @@ public class Lift : MonoBehaviour
         //type = CheckpointType.Lift;
     }
 
-    public void Cooldown(Rigidbody player)
+    public void LiftPlayer(Rigidbody player)
     {
         if (onCooldown)
             return;

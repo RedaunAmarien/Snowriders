@@ -10,6 +10,7 @@ using System;
 using UnityEngine.Animations;
 using Unity.Cinemachine;
 
+[RequireComponent(typeof(TrackBGM))]
 public class TrackManager : MonoBehaviour
 {
 
@@ -42,6 +43,7 @@ public class TrackManager : MonoBehaviour
     public GameObject playerControlPrefab;
     //List<Checkpoint> checkpoints;
     bool doneStarting;
+    TrackBGM bgm;
 
     [Header("FadeAndLoad Panel")]
     public GameObject readySetSet;
@@ -98,7 +100,9 @@ public class TrackManager : MonoBehaviour
     {
 
         //Begin referencing Course Settings
-        courseSettings = GameObject.Find("CourseSettings").GetComponent<CourseSettings>();
+        courseSettings = FindAnyObjectByType<CourseSettings>();
+        bgm = GetComponent<TrackBGM>();
+        bgm.Init(courseSettings.courseInfo.bgmIntro, courseSettings.courseInfo.bgmMain);
 
         //Prepare for creation of players
         player = new GameObject[4];
@@ -329,18 +333,13 @@ public class TrackManager : MonoBehaviour
                 playerPosition.Clear();
                 for (int i = 0; i < player.Length; i++)
                 {
-                    playerPosition.Add(new PlayerPosition());
-                    playerPosition[i].index = racerCore[i].playerNum;
-                    playerPosition[i].lap = racerCore[i].currentLap;
-                    playerPosition[i].checkpoint = racerCore[i].nextCheckVal;
-                    playerPosition[i].distance = racerCore[i].distanceToLift;
-                    playerPosition[i].finished = racerCore[i].finished;
-                    playerPosition[i].ridingLift = racerCore[i].isOnLift;
+                    playerPosition.Add(racerCore[i].GetPositionValues());
                 }
-                playerPosition = playerPosition.OrderByDescending(x => x.lap).ThenByDescending(x => x.ridingLift).ThenBy(x => x.distance).ToList();
+
+                playerPosition = playerPosition.OrderByDescending(x => x.currentLap).ThenByDescending(x => x.ridingLift).ThenByDescending(x => x.checkValue).ThenByDescending(x => x.checkpointProgress).ToList();
+
                 for (int i = 0; i < player.Length; i++)
                 {
-                    playerPosition[i].place = i + 1;
                     racerCore[playerPosition[i].index].place = i + 1;
                 }
 
@@ -421,6 +420,7 @@ public class TrackManager : MonoBehaviour
         timerOn = true;
         yield return new WaitForSeconds(1);
         readySetSet.SetActive(false);
+        bgm.BeginMusic();
     }
 
     public void UseSteal(int userIndex)

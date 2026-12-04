@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEditor;
+using UnityEngine.ProBuilder.MeshOperations;
 
 [CustomEditor(typeof(CheckpointManager))]
 public class CheckpointManagerEditor : Editor
@@ -9,6 +10,15 @@ public class CheckpointManagerEditor : Editor
     void OnEnable()
     {
         manager = target as CheckpointManager;
+    }
+
+    public override void OnInspectorGUI()
+    {
+        base.OnInspectorGUI();
+        if (GUILayout.Button("Clear All Check Values"))
+            manager.ClearValues();
+        if (GUILayout.Button("Default All Check Values"))
+            manager.DefaultValues();
     }
 
     private void OnSceneGUI()
@@ -68,8 +78,13 @@ public class CheckpointManagerEditor : Editor
             Handles.color = Color.yellow;
             Handles.DrawLine(current.position, current.position + current.Forward * 3, 2);
             Handles.DrawLine(current.respawnPositionOffset + current.position, current.position + current.respawnPositionOffset + Quaternion.Euler(0, current.respawnRotation, 0) * Vector3.forward * 3);
-            //Handles.color = Color.magenta;
-            Handles.Label(current.position, new GUIContent("Checkpoint " + i));
+
+            GUIStyle style = new();
+            if (current.checkValue == -1)
+                style.normal.textColor = Color.black;
+            else
+                style.normal.textColor = Color.red;
+            Handles.Label(current.position, "Check " + i + ": " + current.checkValue, style);
             //Handles.FreeMoveHandle((current.cornerA + current.cornerB) / 2f, .25f, Vector3.zero, Handles.CircleHandleCap);
             //Handles.DrawLine(manager.triggerZones[i].bounds.min, manager.triggerZones[i].bounds.max);
         }
