@@ -22,3 +22,4 @@ MonoBehaviour:
   isCustom: 0
   isSecret: 0
   charSprite: {fileID: 0}
+  preferredBoardType: 1

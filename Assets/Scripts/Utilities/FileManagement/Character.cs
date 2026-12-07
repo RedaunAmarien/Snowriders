@@ -28,4 +28,5 @@ public class Character : ScriptableObject
     public bool isSecret;
     public Sprite charSprite;
     //public Color charColor;
+    public Board.BoardType preferredBoardType = Board.BoardType.Balance;
 }

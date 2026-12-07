@@ -86,27 +86,47 @@ public class PlayerUI : MonoBehaviour
         {
             case 0:
                 playerCamera.cullingMask = ~(1 << LayerMask.NameToLayer("P2Cam") | 1 << LayerMask.NameToLayer("P3Cam") | 1 << LayerMask.NameToLayer("P4Cam"));
-                if (GameRam.playerCount == 1)
-                    playerCamera.rect = new Rect(Vector2.zero, Vector2.one);
-                else if (GameRam.playerCount == 2)
-                    playerCamera.rect = new Rect(Vector2.zero, new Vector2(.5f, 1));
-                else
-                    playerCamera.rect = new Rect(new Vector2(0, .5f), new Vector2(.5f, .5f));
+                switch (GameRam.playerCount)
+                {
+                    case 1:
+                        playerCamera.rect = new Rect(Vector2.zero, Vector2.one);
+                        break;
+                    case 2:
+                        playerCamera.rect = new Rect(Vector2.zero, new Vector2(.5f, 1));
+                        root.style.right = new(new Length(0.5f, LengthUnit.Percent));
+                        break;
+                    default:
+                        playerCamera.rect = new Rect(new Vector2(0, .5f), new Vector2(.5f, .5f));
+                        root.style.right = new(new Length(0.5f, LengthUnit.Percent));
+                        root.style.bottom = new(new Length(0.5f, LengthUnit.Percent));
+                        break;
+                }
                 break;
             case 1:
                 playerCamera.cullingMask = ~(1 << LayerMask.NameToLayer("P1Cam") | 1 << LayerMask.NameToLayer("P3Cam") | 1 << LayerMask.NameToLayer("P4Cam"));
                 if (GameRam.playerCount == 2)
+                {
                     playerCamera.rect = new Rect(new Vector2(.5f, 0), new Vector2(.5f, 1));
+                    root.style.left = new(new Length(0.5f, LengthUnit.Percent));
+                }
                 else
+                {
                     playerCamera.rect = new Rect(new Vector2(.5f, .5f), new Vector2(.5f, .5f));
+                    root.style.left = new(new Length(0.5f, LengthUnit.Percent));
+                    root.style.bottom = new(new Length(0.5f, LengthUnit.Percent));
+                }
                 break;
             case 2:
                 playerCamera.cullingMask = ~(1 << LayerMask.NameToLayer("P1Cam") | 1 << LayerMask.NameToLayer("P2Cam") | 1 << LayerMask.NameToLayer("P4Cam"));
                 playerCamera.rect = new Rect(Vector2.zero, new Vector2(.5f, .5f));
+                root.style.right = new(new Length(0.5f, LengthUnit.Percent));
+                root.style.top = new(new Length(0.5f, LengthUnit.Percent));
                 break;
             case 3:
                 playerCamera.cullingMask = ~(1 << LayerMask.NameToLayer("P1Cam") | 1 << LayerMask.NameToLayer("P2Cam") | 1 << LayerMask.NameToLayer("P3Cam"));
                 playerCamera.rect = new Rect(new Vector2(.5f, 0), new Vector2(.5f, .5f));
+                root.style.left = new(new Length(0.5f, LengthUnit.Percent));
+                root.style.top = new(new Length(0.5f, LengthUnit.Percent));
                 break;
         }
 

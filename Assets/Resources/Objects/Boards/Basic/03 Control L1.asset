@@ -26,3 +26,4 @@ MonoBehaviour:
     silverTickets: 0
     goldTickets: 0
   specialAbility: 
+  boardType: 2

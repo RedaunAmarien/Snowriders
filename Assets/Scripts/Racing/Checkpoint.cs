@@ -18,6 +18,11 @@ public class Checkpoint
     public enum CheckpointType { Normal, Start, Finish, Lift };
     public CheckpointType type;
 
+    public Checkpoint(Vector3 pos)
+    {
+        position = pos;
+    }
+
     public Vector3 Forward
     {
         get

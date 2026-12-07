@@ -12,4 +12,6 @@ public class Board : ScriptableObject
 	public int boardID, shopIndex, level, speed, turn, jump;
 	public ItemCost boardCost;
 	public string specialAbility;
+	public enum BoardType { Balance, Speed, Control, Jump };
+	public BoardType boardType = BoardType.Balance;
 }

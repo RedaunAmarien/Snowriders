@@ -23,3 +23,4 @@ MonoBehaviour:
   isSecret: 0
   charSprite: {fileID: 542338062910532158, guid: 562b0f12a84600f4e9354958ab4218d6,
     type: 3}
+  preferredBoardType: 1

@@ -25,7 +25,7 @@ RenderSettings:
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
   m_AmbientMode: 0
-  m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
+  m_SubtractiveShadowColor: {r: 0.28502136, g: 0.36722425, b: 0.5754717, a: 1}
   m_SkyboxMaterial: {fileID: 2100000, guid: b0cd10efc6d4a2749a6c3a6782263d49, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
@@ -3999,7 +3999,7 @@ MonoBehaviour:
   - optionName: Kiosk
     optionDescription: Select save file, change options, or quit the game.
     isAvailable: 1
-    camera: {fileID: 0}
+    camera: {fileID: 556020344}
     door: {fileID: 0}
     events:
       m_PersistentCalls:
@@ -4008,7 +4008,7 @@ MonoBehaviour:
     - optionName: File Select
       optionDescription: Select a save file or create a new one.
       isAvailable: 1
-      camera: {fileID: 0}
+      camera: {fileID: 1964244212}
       door: {fileID: 0}
       events:
         m_PersistentCalls:
@@ -4019,7 +4019,7 @@ MonoBehaviour:
 
         Change game options.'
       isAvailable: 0
-      camera: {fileID: 0}
+      camera: {fileID: 7486514047239450448}
       door: {fileID: 0}
       events:
         m_PersistentCalls:
@@ -4030,7 +4030,7 @@ MonoBehaviour:
 
         Unsaved data will be lost.'
       isAvailable: 1
-      camera: {fileID: 0}
+      camera: {fileID: 7486514046371244413}
       door: {fileID: 0}
       events:
         m_PersistentCalls:
@@ -4039,7 +4039,7 @@ MonoBehaviour:
   - optionName: Race
     optionDescription: Hit the slopes!
     isAvailable: 1
-    camera: {fileID: 0}
+    camera: {fileID: 1988853516}
     door: {fileID: 0}
     events:
       m_PersistentCalls:
@@ -4048,7 +4048,7 @@ MonoBehaviour:
     - optionName: Story
       optionDescription: Play the story mode, earning medals and coins.
       isAvailable: 1
-      camera: {fileID: 0}
+      camera: {fileID: 7486514047030482611}
       door: {fileID: 0}
       events:
         m_PersistentCalls:
@@ -4057,7 +4057,7 @@ MonoBehaviour:
     - optionName: Battle
       optionDescription: Play with friends locally, earning coins together.
       isAvailable: 1
-      camera: {fileID: 0}
+      camera: {fileID: 8238085912232088437}
       door: {fileID: 0}
       events:
         m_PersistentCalls:
@@ -4069,7 +4069,7 @@ MonoBehaviour:
         Play with friends
         online, earning coins for yourself.'
       isAvailable: 0
-      camera: {fileID: 0}
+      camera: {fileID: 7486514047198721600}
       door: {fileID: 0}
       events:
         m_PersistentCalls:
@@ -4078,7 +4078,7 @@ MonoBehaviour:
     - optionName: Challenge
       optionDescription: Take on challenges to earn tickets.
       isAvailable: 1
-      camera: {fileID: 0}
+      camera: {fileID: 7486514046002787562}
       door: {fileID: 0}
       events:
         m_PersistentCalls:
@@ -4087,7 +4087,7 @@ MonoBehaviour:
   - optionName: Mall
     optionDescription: Spend tickets and coins.
     isAvailable: 1
-    camera: {fileID: 0}
+    camera: {fileID: 1328142229}
     door: {fileID: 0}
     events:
       m_PersistentCalls:
@@ -4096,7 +4096,7 @@ MonoBehaviour:
     - optionName: Board Shop
       optionDescription: Upgrade or buy new boards.
       isAvailable: 1
-      camera: {fileID: 0}
+      camera: {fileID: 7486514047244013611}
       door: {fileID: 0}
       events:
         m_PersistentCalls:
@@ -4129,7 +4129,7 @@ MonoBehaviour:
         Change up your
         style and stats.'
       isAvailable: 0
-      camera: {fileID: 0}
+      camera: {fileID: 7486514047863540910}
       door: {fileID: 0}
       events:
         m_PersistentCalls:
@@ -4141,7 +4141,7 @@ MonoBehaviour:
         Buy clothes and
         accessories.'
       isAvailable: 0
-      camera: {fileID: 0}
+      camera: {fileID: 7486514047863540910}
       door: {fileID: 0}
       events:
         m_PersistentCalls:
@@ -13741,7 +13741,7 @@ GameObject:
   m_Layer: 0
   m_Name: Exit Cam
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1

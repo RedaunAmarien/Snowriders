@@ -19,5 +19,7 @@ MonoBehaviour:
   speed: 1
   turn: 4
   jump: 4
-  custom: 0
+  isCustom: 0
+  isSecret: 0
   charSprite: {fileID: -775729792, guid: 5a308d72ced9db64d9393a8e8d3fd4c8, type: 3}
+  preferredBoardType: 3

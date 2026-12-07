@@ -26,3 +26,4 @@ MonoBehaviour:
     silverTickets: 0
     goldTickets: 0
   specialAbility: Slick as wet soap.
+  boardType: 1

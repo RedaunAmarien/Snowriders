@@ -179,7 +179,7 @@ public class TrackManager : MonoBehaviour
         }
 
         //Setup Minimap
-        miniMap.style.backgroundImage = new(courseSettings.miniMapSprite);
+        miniMap.style.backgroundImage = new(courseSettings.courseInfo.minimap);
         //miniMap.style.backgroundSize
         if (miniMap.contentRect.height < miniMap.contentRect.width)
         {
@@ -206,10 +206,10 @@ public class TrackManager : MonoBehaviour
             //mapPanel.style.right = courseSettings.miniMapAnchorMax1p.x * root.contentRect.max.x;
             //mapPanel.style.bottom = courseSettings.miniMapAnchorMin1p.y * root.contentRect.min.y;
             //mapPanel.style.top = courseSettings.miniMapAnchorMax1p.y * root.contentRect.max.y;
-            mapPanel.style.left = courseSettings.miniMapAnchorMin1p.x;
-            mapPanel.style.right = courseSettings.miniMapAnchorMax1p.x;
-            mapPanel.style.bottom = courseSettings.miniMapAnchorMin1p.y;
-            mapPanel.style.top = courseSettings.miniMapAnchorMax1p.y;
+            mapPanel.style.left = new(StyleKeyword.Auto);
+            //mapPanel.style.right = courseSettings.miniMapAnchorMax1p.x;
+            //mapPanel.style.bottom = courseSettings.miniMapAnchorMin1p.y;
+            //mapPanel.style.top = courseSettings.miniMapAnchorMax1p.y;
         }
         else if (GameRam.playerCount == 3)
         {
@@ -217,10 +217,10 @@ public class TrackManager : MonoBehaviour
             //mapPanel.style.right = courseSettings.miniMapAnchorMax3p.x * root.contentRect.max.x;
             //mapPanel.style.bottom = courseSettings.miniMapAnchorMin3p.y * root.contentRect.min.y;
             //mapPanel.style.top = courseSettings.miniMapAnchorMax3p.y * root.contentRect.max.y;
-            mapPanel.style.left = courseSettings.miniMapAnchorMin3p.x;
-            mapPanel.style.right = courseSettings.miniMapAnchorMax3p.x;
-            mapPanel.style.bottom = courseSettings.miniMapAnchorMin3p.y;
-            mapPanel.style.top = courseSettings.miniMapAnchorMax3p.y;
+            mapPanel.style.left = new(StyleKeyword.Auto);
+            //mapPanel.style.right = courseSettings.miniMapAnchorMax3p.x;
+            mapPanel.style.top = new(StyleKeyword.Auto);
+            //mapPanel.style.top = courseSettings.miniMapAnchorMax3p.y;
         }
         else
         {
@@ -228,13 +228,17 @@ public class TrackManager : MonoBehaviour
             //mapPanel.style.right = courseSettings.miniMapAnchorMaxDefault.x * root.contentRect.max.x;
             //mapPanel.style.bottom = courseSettings.miniMapAnchorMinDefault.y * root.contentRect.min.y;
             //mapPanel.style.top = courseSettings.miniMapAnchorMaxDefault.y * root.contentRect.max.y;
-            mapPanel.style.left = courseSettings.miniMapAnchorMinDefault.x;
-            mapPanel.style.right = courseSettings.miniMapAnchorMaxDefault.x;
-            mapPanel.style.bottom = courseSettings.miniMapAnchorMinDefault.y;
-            mapPanel.style.top = courseSettings.miniMapAnchorMaxDefault.y;
+            //mapPanel.style.left = courseSettings.miniMapAnchorMinDefault.x;
+            //mapPanel.style.right = courseSettings.miniMapAnchorMaxDefault.x;
+            //mapPanel.style.bottom = courseSettings.miniMapAnchorMinDefault.y;
+            //mapPanel.style.top = courseSettings.miniMapAnchorMaxDefault.y;
         }
-        miniMap.style.width = courseSettings.miniMapSprite.rect.width;
-        miniMap.style.height = courseSettings.miniMapSprite.rect.height;
+        if (courseSettings.courseInfo.minimap != null)
+        {
+            miniMap.style.width = courseSettings.courseInfo.minimap.rect.width;
+            miniMap.style.height = courseSettings.courseInfo.minimap.rect.height;
+        }
+
         //Debug.Log("Track bounds size: " + (courseMax - courseMin).ToString());
         //Debug.Log("Minimap size: " + miniMap.contentRect.height + ", " + miniMap.style.width);
 
@@ -307,8 +311,6 @@ public class TrackManager : MonoBehaviour
         {
             //Attempt to assign character.
             int offset = 0;
-            //if (!demoMode)
-            //{
             GameRam.charForP[i] = courseSettings.courseInfo.defaultCpu[i - GameRam.playerCount + offset].characterIndex;
             GameRam.boardForP[i] = courseSettings.courseInfo.defaultCpuBoard[i - GameRam.playerCount + offset].shopIndex;
             //Check for repeat character and reassign if found.
@@ -317,11 +319,10 @@ public class TrackManager : MonoBehaviour
                 if (GameRam.charForP[i] == pCharacterList[j])
                 {
                     offset++;
-                    GameRam.charForP[i] = courseSettings.courseInfo.defaultCpu[i - GameRam.playerCount + offset].characterIndex;
-                    GameRam.boardForP[i] = courseSettings.courseInfo.defaultCpuBoard[i - GameRam.playerCount + offset].shopIndex;
+                    //GameRam.charForP[i] = courseSettings.courseInfo.defaultCpu[i - GameRam.playerCount + offset].characterIndex;
+                    //GameRam.boardForP[i] = courseSettings.courseInfo.defaultCpuBoard[i - GameRam.playerCount + offset].shopIndex;
                 }
             }
-            //}
             pCharacterList.Add(GameRam.charForP[i]);
             // Destroy(playerRaceControls[i]);
             if (GameRam.playerCount != 0 && i != 0)
@@ -335,7 +336,7 @@ public class TrackManager : MonoBehaviour
         {
             //Initialize character stats from data.
             racerCore[i].character = GameRam.allCharacters[GameRam.charForP[i]];
-            racerCore[i].board = GameRam.ownedBoards[GameRam.boardForP[i]];
+            racerCore[i].board = GameRam.allBoards[GameRam.boardForP[i]];
             racerCore[i].Initialize(demoMode);
         }
 
@@ -643,7 +644,7 @@ public class TrackManager : MonoBehaviour
             resultsLines[placement - 1].RemoveFromClassList("hidden");
             resultNames[placement - 1].text = racerCore[userIndex].character.characterName;
             resultTimes[placement - 1].text = printTimer;
-            racerCore[userIndex].coins += courseSettings.prize[placement - 1];
+            racerCore[userIndex].coins += courseSettings.courseInfo.prizeMoney[placement - 1];
             resultRewards[placement - 1].text = racerCore[userIndex].coins.ToString("N0");
             // Debug.Log(racerCore[userIndex].charName + " finished in " + savePlace + " at " + printTimer + ".");
         }
@@ -664,13 +665,13 @@ public class TrackManager : MonoBehaviour
 
         if (GameRam.gameMode == GameMode.Story && userIndex == 0)
         {
-            if (GameRam.currentSaveFile.courseGrade[courseSettings.courseIndex] == 0)
+            if (GameRam.currentSaveFile.courseGrade[courseSettings.courseInfo.courseIndex] == 0)
             {
-                GameRam.currentSaveFile.courseGrade[courseSettings.courseIndex] = savePlace;
+                GameRam.currentSaveFile.courseGrade[courseSettings.courseInfo.courseIndex] = savePlace;
             }
-            else if (savePlace > GameRam.currentSaveFile.courseGrade[courseSettings.courseIndex])
+            else if (savePlace > GameRam.currentSaveFile.courseGrade[courseSettings.courseInfo.courseIndex])
             {
-                GameRam.currentSaveFile.courseGrade[courseSettings.courseIndex] = savePlace;
+                GameRam.currentSaveFile.courseGrade[courseSettings.courseInfo.courseIndex] = savePlace;
             }
         }
 
@@ -704,7 +705,7 @@ public class TrackManager : MonoBehaviour
             int coinTotal = 0;
             for (int i = 0; i < GameRam.playerCount; i++)
             {
-                coinTotal += (racerCore[i].coins + courseSettings.prize[i]);
+                coinTotal += (racerCore[i].coins + courseSettings.courseInfo.prizeMoney[i]);
                 racerCore[i].coins = 0;
             }
             GameRam.currentSaveFile.coins += coinTotal;
@@ -777,10 +778,10 @@ public class TrackManager : MonoBehaviour
         //Debug.LogWarningFormat("Demo Mode?: {0}", demoMode.ToString());
         if (!demoMode)
         {
-            Debug.LogFormat("Autosaving to file {0} at {1} in directory {2}.", GameRam.currentSaveFile.fileName, System.DateTime.Now, GameRam.currentSaveDirectory);
-            GameRam.currentSaveFile.lastSaved = System.DateTime.Now;
+            Debug.LogFormat("Autosaving to file {0} at {1} in directory {2}.", GameRam.currentSaveFile.fileName, DateTime.Now, GameRam.currentSaveDirectory);
+            GameRam.currentSaveFile.lastSaved = DateTime.Now;
             FileManager.SaveFile(GameRam.currentSaveFile.fileName, GameRam.currentSaveFile, Application.persistentDataPath + "/Saves");
-            GameRam.currentSaveFile = (SaveData)FileManager.LoadFile(GameRam.currentSaveDirectory);
+            GameRam.currentSaveFile = FileManager.LoadFile(GameRam.currentSaveDirectory);
         }
         else Debug.LogWarningFormat("Autosaving is disabled.");
     }

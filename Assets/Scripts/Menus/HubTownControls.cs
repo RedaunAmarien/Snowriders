@@ -67,7 +67,7 @@ public class HubTownControls : MonoBehaviour
         if (overridden || input.index != 0)
             return;
 
-        ToggleCam(currentOptions[currentOptionIndex].camera, currentOptions[currentOptionIndex].door, false);
+        SetCamTarget(currentOptions[currentOptionIndex].camera, currentOptions[currentOptionIndex].door, false);
         float v = input.val.Get<Vector2>().x;
         if (v < .5f && v > -.5f)
         {
@@ -91,7 +91,7 @@ public class HubTownControls : MonoBehaviour
             }
             navHasReset = false;
         }
-        ToggleCam(currentOptions[currentOptionIndex].camera, currentOptions[currentOptionIndex].door, true);
+        SetCamTarget(currentOptions[currentOptionIndex].camera, currentOptions[currentOptionIndex].door, true);
         GameRam.lastHubSelection = currentOptionIndex;
     }
 
@@ -101,7 +101,7 @@ public class HubTownControls : MonoBehaviour
             return;
 
         cancelling = true;
-        ToggleCam(currentOptions[currentOptionIndex].camera, currentOptions[currentOptionIndex].door, false);
+        SetCamTarget(currentOptions[currentOptionIndex].camera, currentOptions[currentOptionIndex].door, false);
         //Debug.LogFormat("Cancel: {0} >> {1}", optionCode, optionCode.Substring(0, optionCode.Length - 1));
         int[] codeArray = Array.ConvertAll(optionCode.ToCharArray(), (c) => (int)Char.GetNumericValue(c));
         optionCode = "";
@@ -113,7 +113,7 @@ public class HubTownControls : MonoBehaviour
             if (i < codeArray.Length - 1)
                 OnSubmitCustom(0);
         }
-        ToggleCam(currentOptions[currentOptionIndex].camera, currentOptions[currentOptionIndex].door, true);
+        SetCamTarget(currentOptions[currentOptionIndex].camera, currentOptions[currentOptionIndex].door, true);
         cancelling = false;
     }
 
@@ -124,7 +124,7 @@ public class HubTownControls : MonoBehaviour
 
         currentOptions[currentOptionIndex].events.Invoke();
         if (!cancelling)
-            ToggleCam(currentOptions[currentOptionIndex].camera, currentOptions[currentOptionIndex].door, false);
+            SetCamTarget(currentOptions[currentOptionIndex].camera, currentOptions[currentOptionIndex].door, false);
         //Debug.LogFormat("Submit: {0} >> {1}{2}", optionCode, optionCode + currentOptionIndex, cancelling ? " (Cancel)" : "");
         optionCode += currentOptionIndex;
         //currentOptions[currentOptionIndex].currentChoice = currentOptionIndex;
@@ -135,7 +135,7 @@ public class HubTownControls : MonoBehaviour
             //currentOptionTier++;
         }
         if (!cancelling)
-            ToggleCam(currentOptions[currentOptionIndex].camera, currentOptions[currentOptionIndex].door, true);
+            SetCamTarget(currentOptions[currentOptionIndex].camera, currentOptions[currentOptionIndex].door, true);
 
         switch (optionCode)
         {
@@ -217,17 +217,24 @@ public class HubTownControls : MonoBehaviour
         uiBridge.FadeIn();
     }
 
-    void ToggleCam(CinemachineCamera camera = null, DoorOpener door = null, bool activate = true)
+    void SetCamTarget(CinemachineCamera camera = null, DoorOpener door = null, bool activate = true)
     {
         if (activate)
         {
-            if (camera != null) camera.Priority = 1;
-            if (door != null) door.ActivateDoor(true);
+            if (camera != null)
+            {
+                camera.Priority = 1;
+                camera.Prioritize();
+            }
+            if (door != null)
+                door.ActivateDoor(true);
         }
         else
         {
-            if (camera != null) camera.Priority = 0;
-            if (door != null) door.ActivateDoor(false);
+            if (camera != null)
+                camera.Priority = 0;
+            if (door != null)
+                door.ActivateDoor(false);
         }
 
     }

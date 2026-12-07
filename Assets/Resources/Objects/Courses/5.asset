@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6c93af9567443f4fa007ba92ab07eb6, type: 3}
   m_Name: 5
   m_EditorClassIdentifier: 
-  courseName: Crystal Lake
+  courseName: Crystal Lakes
   courseSceneName: Track5
   courseCutsceneName: Track5cut
   courseIndex: 5

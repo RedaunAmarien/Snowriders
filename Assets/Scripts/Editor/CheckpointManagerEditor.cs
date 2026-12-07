@@ -23,6 +23,25 @@ public class CheckpointManagerEditor : Editor
 
     private void OnSceneGUI()
     {
+        //Event guiEvent = Event.current;
+
+        //Ray mouseRay = HandleUtility.GUIPointToWorldRay(guiEvent.mousePosition);
+        //float height = 0;
+        //float dist = (height - mouseRay.origin.y) / mouseRay.direction.y;
+        //Vector3 mousePosition = mouseRay.GetPoint(dist);
+
+        //if (guiEvent.type == EventType.MouseDown && guiEvent.button == 0)
+        //{
+        //    Undo.RecordObject(manager, "Add Checkpoint");
+        //    manager.checkpoints.Add(new(mousePosition));
+        //    //manager.checkpoints[^0].nextUp[0] = manager.checkpoints.Count;
+        //}
+
+        //if (guiEvent.type == EventType.Layout)
+        //{
+        //    HandleUtility.AddDefaultControl(GUIUtility.GetControlID(FocusType.Passive));
+        //}
+
         Draw();
     }
 
@@ -31,6 +50,25 @@ public class CheckpointManagerEditor : Editor
         for (int i = 0; i < manager.checkpoints.Count; i++)
         {
             Checkpoint current = manager.checkpoints[i];
+
+            Handles.color = Color.cyan;
+            Vector3 respawnPos = Handles.FreeMoveHandle(current.position + current.respawnPositionOffset, 1, Vector3.zero, Handles.CylinderHandleCap);
+            if (current.respawnPositionOffset != respawnPos - current.position)
+            {
+                Undo.RecordObject(manager, "Move Checkpoint");
+                current.respawnPositionOffset = respawnPos - current.position;
+                manager.UpdateTriggers();
+            }
+
+            Handles.color = Color.pink;
+            Quaternion respawnRot = Handles.FreeRotateHandle(Quaternion.Euler(0, current.respawnRotation, 0), current.position + current.respawnPositionOffset, 2);
+            if (current.respawnRotation != respawnRot.eulerAngles.y)
+            {
+                Undo.RecordObject(manager, "Move Checkpoint");
+                current.respawnRotation = respawnRot.eulerAngles.y;
+                manager.UpdateTriggers();
+            }
+
             Handles.color = Color.blue;
             Vector3 newPos = Handles.FreeMoveHandle(current.position, 1, Vector3.zero, Handles.SphereHandleCap);
             if (current.position != newPos)
@@ -54,24 +92,6 @@ public class CheckpointManagerEditor : Editor
             {
                 Undo.RecordObject(manager, "Resize Checkpoint");
                 current.size = size * 2f;
-                manager.UpdateTriggers();
-            }
-
-            Handles.color = Color.cyan;
-            Vector3 respawnPos = Handles.FreeMoveHandle(current.position + current.respawnPositionOffset, 1, Vector3.zero, Handles.CylinderHandleCap);
-            if (current.respawnPositionOffset != respawnPos - current.position)
-            {
-                Undo.RecordObject(manager, "Move Checkpoint");
-                current.respawnPositionOffset = respawnPos - current.position;
-                manager.UpdateTriggers();
-            }
-
-            Handles.color = Color.pink;
-            Quaternion respawnRot = Handles.FreeRotateHandle(Quaternion.Euler(0, current.respawnRotation, 0), current.position + current.respawnPositionOffset, 2);
-            if (current.respawnRotation != respawnRot.eulerAngles.y)
-            {
-                Undo.RecordObject(manager, "Move Checkpoint");
-                current.respawnRotation = respawnRot.eulerAngles.y;
                 manager.UpdateTriggers();
             }
 
