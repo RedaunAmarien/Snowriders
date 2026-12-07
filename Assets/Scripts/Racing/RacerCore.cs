@@ -439,7 +439,7 @@ public class RacerCore : MonoBehaviour
             {
                 if (chkpnt.type == Checkpoint.CheckpointType.Finish)
                 {
-                    Debug.LogFormat("Player {0} crossing finish line on lap {1}/{2}.", playerNum, currentLap, totalLaps);
+                    //Debug.LogFormat("Player {0} crossing finish line on lap {1}/{2}.", playerNum, currentLap, totalLaps);
                     if (currentLap >= totalLaps)
                     {
                         finalPlace = place;

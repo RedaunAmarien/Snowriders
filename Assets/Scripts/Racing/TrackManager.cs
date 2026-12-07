@@ -1,20 +1,15 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-using TMPro;
-using System.Linq;
-using System;
-using UnityEngine.Animations;
-using Unity.Cinemachine;
-//using UnityEngine.UIElements;
+using UnityEngine.UIElements;
 
 [RequireComponent(typeof(TrackBGM))]
 public class TrackManager : MonoBehaviour
 {
-
     CourseSettings courseSettings;
     public TimeSpan totalTime = System.TimeSpan.Zero;
     public TimeSpan remainingTime;
@@ -28,12 +23,17 @@ public class TrackManager : MonoBehaviour
     public Camera[] cameras;
     public List<PlayerPosition> playerPosition = new();
     GameObject[] items, weapons, coins;
-    public Image miniMap;
-    public RectTransform mapPanel;
-    public GameObject resultsPanel;
-    readonly Dictionary<string, TextMeshProUGUI> rankBar = new();
-    readonly Dictionary<string, GameObject> rankBarRoots = new();
-    public Image[] spriteHead;
+    VisualElement miniMap;
+    VisualElement mapPanel;
+    VisualElement resultsPanel;
+    //readonly Dictionary<string, Label> rankBar = new();
+    //readonly Dictionary<string, VisualElement> rankBarRoots = new();
+    VisualElement[] resultsLines = new VisualElement[4];
+    //Label[] resultRanks = new Label[4];
+    Label[] resultRewards = new Label[4];
+    Label[] resultNames = new Label[4];
+    Label[] resultTimes = new Label[4];
+    VisualElement[] spriteHead = new VisualElement[4];
     public Vector3 courseMax, courseMin;
     GameObject track;
     PlayerRaceControls[] playerRaceControls;
@@ -47,11 +47,14 @@ public class TrackManager : MonoBehaviour
     TrackBGM bgm;
 
     [Header("FadeAndLoad Panel")]
-    public GameObject readySetSet;
-    public Image fadePanel;
-    bool fadingIn, fadingOut;
+    VisualElement countdownPanel;
+    VisualElement ready;
+    VisualElement set;
+    VisualElement go;
+    VisualElement fadePanel;
+    //bool fadingIn, fadingOut;
     public float fadeDelay;
-    float startTime;
+    //float startTime;
 
     [Header("Demo Mode Overriders")]
     public bool demoMode = false;
@@ -63,9 +66,11 @@ public class TrackManager : MonoBehaviour
 
     public static event Action raceStart;
 
+    public UIDocument uiDoc;
+    VisualElement root;
+
     void Awake()
     {
-        fadePanel.gameObject.SetActive(true);
         if (GameRam.currentSaveFile == null)
         {
             Debug.LogWarning("No save file found. Activating Demo Mode. Game progress will not be saved.");
@@ -99,6 +104,20 @@ public class TrackManager : MonoBehaviour
 
     public void Initialize()
     {
+        //Initialize UI
+        //uiDoc = GetComponent<UIDocument>();
+        root = uiDoc.rootVisualElement;
+        for (int i = 0; i < 4; i++)
+        {
+            spriteHead[i] = root.Q<VisualElement>("Head" + i);
+        }
+        fadePanel = root.Q<VisualElement>("FadePanel");
+        countdownPanel = root.Q<VisualElement>("Countdown");
+        ready = root.Q<VisualElement>("Ready");
+        set = root.Q<VisualElement>("Set");
+        go = root.Q<VisualElement>("Go");
+        mapPanel = root.Q<VisualElement>("MapPanel");
+        miniMap = root.Q<VisualElement>("MiniMap");
 
         //Begin referencing Course Settings
         courseSettings = FindAnyObjectByType<CourseSettings>();
@@ -137,7 +156,7 @@ public class TrackManager : MonoBehaviour
             for (int i = 1; i < 4; i++)
             {
                 Destroy(player[i]);
-                spriteHead[i].enabled = false;
+                spriteHead[i].AddToClassList("hidden");
             }
         }
 
@@ -160,22 +179,22 @@ public class TrackManager : MonoBehaviour
         }
 
         //Setup Minimap
-        miniMap.sprite = courseSettings.miniMapSprite;
-        miniMap.SetNativeSize();
-        if (miniMap.sprite.rect.height < miniMap.sprite.rect.width)
+        miniMap.style.backgroundImage = new(courseSettings.miniMapSprite);
+        //miniMap.style.backgroundSize
+        if (miniMap.contentRect.height < miniMap.contentRect.width)
         {
-            miniMap.rectTransform.Rotate(new Vector3(0, 0, -90));
+            miniMap.style.rotate = new StyleRotate(Quaternion.Euler(0, 0, -90));
             for (int i = 0; i < 4; i++)
             {
-                spriteHead[i].rectTransform.Rotate(new Vector3(0, 0, 90));
+                spriteHead[i].style.rotate = new(Quaternion.Euler(0, 0, 90));
             }
         }
         if (GameRam.playerCount == 3)
         {
-            miniMap.rectTransform.Rotate(new Vector3(0, 0, 90));
+            miniMap.style.rotate = new(Quaternion.Euler(0, 0, 90));
             for (int i = 0; i < 4; i++)
             {
-                spriteHead[i].rectTransform.Rotate(new Vector3(0, 0, -90));
+                spriteHead[i].style.rotate = new StyleRotate(Quaternion.Euler(0, 0, -90));
             }
         }
         track = courseSettings.track;
@@ -183,34 +202,53 @@ public class TrackManager : MonoBehaviour
         courseMax = track.GetComponent<Collider>().bounds.max;
         if (GameRam.playerCount == 1)
         {
-            mapPanel.anchorMax = courseSettings.miniMapAnchorMax1p;
-            mapPanel.anchorMin = courseSettings.miniMapAnchorMin1p;
+            //mapPanel.style.left = courseSettings.miniMapAnchorMin1p.x * root.contentRect.min.x;
+            //mapPanel.style.right = courseSettings.miniMapAnchorMax1p.x * root.contentRect.max.x;
+            //mapPanel.style.bottom = courseSettings.miniMapAnchorMin1p.y * root.contentRect.min.y;
+            //mapPanel.style.top = courseSettings.miniMapAnchorMax1p.y * root.contentRect.max.y;
+            mapPanel.style.left = courseSettings.miniMapAnchorMin1p.x;
+            mapPanel.style.right = courseSettings.miniMapAnchorMax1p.x;
+            mapPanel.style.bottom = courseSettings.miniMapAnchorMin1p.y;
+            mapPanel.style.top = courseSettings.miniMapAnchorMax1p.y;
         }
         else if (GameRam.playerCount == 3)
         {
-            mapPanel.anchorMax = courseSettings.miniMapAnchorMax3p;
-            mapPanel.anchorMin = courseSettings.miniMapAnchorMin3p;
+            //mapPanel.style.left = courseSettings.miniMapAnchorMin3p.x * root.contentRect.min.x;
+            //mapPanel.style.right = courseSettings.miniMapAnchorMax3p.x * root.contentRect.max.x;
+            //mapPanel.style.bottom = courseSettings.miniMapAnchorMin3p.y * root.contentRect.min.y;
+            //mapPanel.style.top = courseSettings.miniMapAnchorMax3p.y * root.contentRect.max.y;
+            mapPanel.style.left = courseSettings.miniMapAnchorMin3p.x;
+            mapPanel.style.right = courseSettings.miniMapAnchorMax3p.x;
+            mapPanel.style.bottom = courseSettings.miniMapAnchorMin3p.y;
+            mapPanel.style.top = courseSettings.miniMapAnchorMax3p.y;
         }
         else
         {
-            mapPanel.anchorMax = courseSettings.miniMapAnchorMaxDefault;
-            mapPanel.anchorMin = courseSettings.miniMapAnchorMinDefault;
+            //mapPanel.style.left = courseSettings.miniMapAnchorMinDefault.x * root.contentRect.min.x;
+            //mapPanel.style.right = courseSettings.miniMapAnchorMaxDefault.x * root.contentRect.max.x;
+            //mapPanel.style.bottom = courseSettings.miniMapAnchorMinDefault.y * root.contentRect.min.y;
+            //mapPanel.style.top = courseSettings.miniMapAnchorMaxDefault.y * root.contentRect.max.y;
+            mapPanel.style.left = courseSettings.miniMapAnchorMinDefault.x;
+            mapPanel.style.right = courseSettings.miniMapAnchorMaxDefault.x;
+            mapPanel.style.bottom = courseSettings.miniMapAnchorMinDefault.y;
+            mapPanel.style.top = courseSettings.miniMapAnchorMaxDefault.y;
         }
-        // Debug.Log("Map size: " + (courseMax - courseMin).ToString());
-        // Debug.Log("Minimap size: "+ miniMap.rectTransform.rect.height + ", " + miniMap.rectTransform.rect.width);
+        miniMap.style.width = courseSettings.miniMapSprite.rect.width;
+        miniMap.style.height = courseSettings.miniMapSprite.rect.height;
+        //Debug.Log("Track bounds size: " + (courseMax - courseMin).ToString());
+        //Debug.Log("Minimap size: " + miniMap.contentRect.height + ", " + miniMap.style.width);
 
         //Setup Results Screen
-        resultsPanel = GameObject.Find("ResultsPanel");
+        resultsPanel = root.Q<VisualElement>("Results");
         for (int i = 0; i < 4; i++)
         {
-            rankBar.Add("Name" + i, GameObject.Find("Rank" + i + "Name").GetComponent<TextMeshProUGUI>());
-            rankBar.Add("Time" + i, GameObject.Find("Rank" + i + "Time").GetComponent<TextMeshProUGUI>());
-            rankBar.Add("Reward" + i, GameObject.Find("Rank" + i + "Reward").GetComponent<TextMeshProUGUI>());
-            rankBarRoots.Add("Root" + i, GameObject.Find("Rank " + i));
-            rankBarRoots["Root" + i].SetActive(false);
-            // Debug.Log(rankBar["Name"+i]);
+            resultsLines[i] = resultsPanel.Q<VisualElement>("Rank" + i);
+            resultsLines[i].AddToClassList("hidden");
+            resultNames[i] = resultsLines[i].Q<Label>("Name");
+            resultTimes[i] = resultsLines[i].Q<Label>("Time");
+            resultRewards[i] =  resultsLines[i].Q<Label>("Reward");
         }
-        resultsPanel.SetActive(false);
+        resultsPanel.AddToClassList("hidden");
 
         //Check custom rootOptions.
         if (GameRam.playerCount == 0)
@@ -355,7 +393,8 @@ public class TrackManager : MonoBehaviour
                         Mathf.InverseLerp(courseMin.x, courseMax.x, player[i].transform.position.x),
                         Mathf.InverseLerp(courseMin.z, courseMax.z, player[i].transform.position.z)
                     );
-                    spriteHead[i].rectTransform.anchoredPosition = new Vector2(sHL.x * miniMap.rectTransform.rect.width, sHL.y * miniMap.rectTransform.rect.height) + miniMap.rectTransform.rect.min;
+                    spriteHead[i].style.left = new((sHL.x * miniMap.resolvedStyle.width)/* + mapPanel.resolvedStyle.left*/);
+                    spriteHead[i].style.bottom = new((sHL.y * miniMap.resolvedStyle.height)/* + mapPanel.resolvedStyle.bottom*/);
                 }
             }
             else
@@ -364,21 +403,24 @@ public class TrackManager : MonoBehaviour
                     Mathf.InverseLerp(courseMin.x, courseMax.x, player[0].transform.position.x),
                     Mathf.InverseLerp(courseMin.z, courseMax.z, player[0].transform.position.z)
                 );
-                spriteHead[0].rectTransform.anchoredPosition = new Vector2(sHL.x * miniMap.rectTransform.rect.width, sHL.y * miniMap.rectTransform.rect.height) + miniMap.rectTransform.rect.min;
+                spriteHead[0].style.left = new((sHL.x * miniMap.resolvedStyle.width)/* + mapPanel.resolvedStyle.left*/);
+                spriteHead[0].style.bottom = new((sHL.y * miniMap.resolvedStyle.height)/* + mapPanel.resolvedStyle.bottom*/);
             }
         }
     }
 
-    public IEnumerator Fade(bool i)
+    public IEnumerator Fade(bool fadingIn)
     {
-        if (i) fadingIn = true;
-        else fadingOut = true;
-        startTime = Time.time;
-        yield return new WaitForSeconds(fadeDelay);
-        if (i) fadingIn = false;
+        if (fadingIn)
+            fadePanel.RemoveFromClassList("faded");
         else
+            fadePanel.AddToClassList("faded");
+
+        //startTime = Time.time;
+        yield return new WaitForSeconds(fadeDelay);
+
+        if (!fadingIn)
         {
-            fadingOut = false;
             StartCoroutine(LoadScene("HubTown"));
         }
     }
@@ -393,39 +435,51 @@ public class TrackManager : MonoBehaviour
         }
     }
 
-    void LateUpdate()
-    {
-        if (fadingIn)
-        {
-            float t = (Time.time - startTime) / fadeDelay;
-            fadePanel.color = new Color(0, 0, 0, Mathf.SmoothStep(1f, 0f, t));
-        }
-        else if (fadingOut)
-        {
-            float t = (Time.time - startTime) / fadeDelay;
-            fadePanel.color = new Color(0, 0, 0, Mathf.SmoothStep(0f, 1f, t));
-        }
+    //void LateUpdate()
+    //{
+    //    //if (fadingIn)
+    //    //{
+    //    //    float t = (Time.time - startTime) / fadeDelay;
+    //    //    fadePanel.color = new Color(0, 0, 0, Mathf.SmoothStep(1f, 0f, t));
+    //    //}
+    //    //else if (fadingOut)
+    //    //{
+    //    //    float t = (Time.time - startTime) / fadeDelay;
+    //    //    fadePanel.color = new Color(0, 0, 0, Mathf.SmoothStep(0f, 1f, t));
+    //    //}
 
-    }
+    //}
 
     public IEnumerator Countdown(/*bool _canBoost = true*/)
     {
         //FadeAndLoad In
-        readySetSet.GetComponent<Animator>().SetBool("Going", false);
-        StartCoroutine(Fade(true));
+        countdownPanel.RemoveFromClassList("hidden");
+        //readySetSet.GetComponent<Animator>().SetBool("Going", false);
+        //StartCoroutine(Fade(true));
+        fadePanel.AddToClassList("faded");
         yield return new WaitForSeconds(fadeDelay);
 
         //Start Countdown
-        readySetSet.GetComponent<Animator>().SetBool("Going", true);
-        yield return new WaitForSeconds(2);
+        //readySetSet.GetComponent<Animator>().SetBool("Going", true);
+        ready.RemoveFromClassList("hidden");
+        yield return new WaitForSeconds(1);
+
+        ready.AddToClassList("hidden");
+        set.RemoveFromClassList("hidden");
+        yield return new WaitForSeconds(1);
+
+        set.AddToClassList("hidden");
+        go.RemoveFromClassList("hidden");
 
         //Kickoff
-        mapPanel.gameObject.SetActive(true);
+        mapPanel.RemoveFromClassList("hidden");
         raceStart?.Invoke();
         timerOn = true;
-        yield return new WaitForSeconds(1);
-        readySetSet.SetActive(false);
         bgm.BeginMusic();
+
+        yield return new WaitForSeconds(1);
+        go.AddToClassList("hidden");
+        countdownPanel.AddToClassList("hidden");
     }
 
     public void UseSteal(int userIndex)
@@ -581,29 +635,29 @@ public class TrackManager : MonoBehaviour
                 savePlace = SaveData.CourseGrade.Glass;
                 break;
             default:
-                Debug.LogErrorFormat("Player's rank of {0}(st/nd/rd/th) is outside of range 1st - 4th.", placement);
+                Debug.LogErrorFormat("Player's rank of {0} is outside of range 1st - 4th.", placement);
                 break;
         }
         if (GameRam.gameMode != GameMode.Challenge)
         {
-            rankBarRoots["Root" + (placement - 1)].SetActive(true);
-            rankBar["Name" + (placement - 1)].text = racerCore[userIndex].character.characterName;
-            rankBar["Time" + (placement - 1)].text = printTimer;
+            resultsLines[placement - 1].RemoveFromClassList("hidden");
+            resultNames[placement - 1].text = racerCore[userIndex].character.characterName;
+            resultTimes[placement - 1].text = printTimer;
             racerCore[userIndex].coins += courseSettings.prize[placement - 1];
-            rankBar["Reward" + (placement - 1)].text = racerCore[userIndex].coins.ToString("N0");
+            resultRewards[placement - 1].text = racerCore[userIndex].coins.ToString("N0");
             // Debug.Log(racerCore[userIndex].charName + " finished in " + savePlace + " at " + printTimer + ".");
         }
         else
         {
-            rankBarRoots["Root0"].SetActive(true);
-            rankBar["Name0"].text = racerCore[0].character.characterName;
-            rankBar["Time0"].text = printTimer;
-            rankBar["Reward0"].text = racerCore[0].coins.ToString("N0");
+            resultsLines[0].RemoveFromClassList("hidden");
+            resultNames[0].text = racerCore[0].character.characterName;
+            resultTimes[0].text = printTimer;
+            resultRewards[0].text = racerCore[0].coins.ToString("N0");
             for (int i = 1; i < 4; i++)
             {
-                rankBar["Name" + i].text = "";
-                rankBar["Time" + i].text = "";
-                rankBar["Reward" + i].text = "";
+                resultNames[i].text = string.Empty;
+                resultTimes[i].text = string.Empty;
+                resultRewards[i].text = string.Empty;
             }
             // Debug.LogFormat("{0} finshed at {1} with {2:N0}.", racerCore[userIndex].charName, printTimer, racerCore[userIndex].coins);
         }
@@ -636,8 +690,8 @@ public class TrackManager : MonoBehaviour
     {
 
         //Results Panel
-        resultsPanel.SetActive(true);
-        mapPanel.gameObject.SetActive(false);
+        resultsPanel.RemoveFromClassList("hidden");
+        mapPanel.RemoveFromClassList("hidden");
         for (int i = 0; i < GameRam.playerCount; i++)
         {
             playerRaceControls[i].raceOver = true; ;

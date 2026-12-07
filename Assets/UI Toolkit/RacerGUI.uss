@@ -25,3 +25,8 @@
 
 .sprite {
 }
+
+VisualElement {
+    transition-duration: 0.25s;
+    transition-timing-function: ease;
+}

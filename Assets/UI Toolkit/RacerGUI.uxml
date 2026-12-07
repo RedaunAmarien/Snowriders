@@ -6,7 +6,7 @@
                 <ui:Label text="&lt;mspace=0.65em&gt;00:00.00" name="Timer" style="-unity-text-align: upper-center;"/>
             </ui:VisualElement>
             <ui:VisualElement style="flex-grow: 1; align-self: flex-start; align-items: flex-start; justify-content: flex-end; margin-top: 8px; margin-right: 8px; margin-bottom: 8px; margin-left: 8px; padding-top: 8px; padding-right: 8px; padding-bottom: 8px; padding-left: 8px; width: 100%;">
-                <ui:Label text="1&lt;sup&gt;st&lt;/sup&gt;" name="Placement" style="-unity-text-align: lower-center; -unity-font-style: italic; font-size: 128px;"/>
+                <ui:Label text="4&lt;sup&gt;th&lt;/sup&gt;" name="Placement" style="-unity-text-align: lower-center; -unity-font-style: italic; font-size: 128px; letter-spacing: -14px;"/>
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement style="flex-grow: 1; align-items: center; justify-content: space-between; align-self: stretch; position: absolute; left: 25%; right: 25%;">
