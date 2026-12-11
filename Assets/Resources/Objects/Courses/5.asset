@@ -28,8 +28,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f7a6e4a21df734a4da4859da67c51383, type: 2}
   - {fileID: 11400000, guid: 813cbfc2226503a498d242300595b851, type: 2}
   - {fileID: 11400000, guid: f2c7c6ec79134f845b5bda286dd7cd89, type: 2}
-  prizeMoney: 983a00004c1d0000a60e000053070000
+  prizeMoney: 983a00004c1d0000a60e000053070000i
   minimap: {fileID: 21300000, guid: 8d4117a0fff1acf4f889236f87086d72, type: 3}
+  minimapStartEdge: 1
   preview: {fileID: 0}
   hiddenInStoryMode: 0
   hiddenInBattleMode: 0

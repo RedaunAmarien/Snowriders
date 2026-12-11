@@ -19,7 +19,14 @@ public class Course : ScriptableObject
     [Tooltip("Prizes for placing. All human characters' prize money will be added to save file.")]
     public int[] prizeMoney = new int[4];
     public Sprite minimap;
+    public enum Orientation { Top, Left, Right, Bottom };
+    public Orientation minimapStartEdge;
     public Texture2D preview;
+    public bool useRealTime;
+    [Range(0, 23)]
+    public int courseTimeHour;
+    [Range(0, 59)]
+    public int courseTimeMinute;
     public bool hiddenInStoryMode;
     public bool hiddenInBattleMode;
     public AudioClip bgmIntro;

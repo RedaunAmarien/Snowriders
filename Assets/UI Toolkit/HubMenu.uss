@@ -5,7 +5,7 @@ VisualElement {
 }
 
 #Star {
-    background-image: url('project://database/Assets/Sprites/Medals.png?fileID=1699839288339780594&guid=05adc2954d37a7e49930cc5416d2e13d&type=3#Medal_Gold');
+    background-image: url("project://database/Assets/Sprites/Medals.png?fileID=1699839288339780594&guid=05adc2954d37a7e49930cc5416d2e13d&type=3#Medal_Gold");
     -unity-background-scale-mode: scale-to-fit;
     width: 32px;
     flex-shrink: 0;
@@ -19,9 +19,7 @@ VisualElement {
 
 .unity-label {
     color: rgb(255, 255, 255);
-    -unity-font-definition: url('project://database/Assets/TextMesh%20Pro/Fonts/LiberationSans%20SDF%201.asset?fileID=11400000&guid=fafd0aad09833434aa190a407109affa&type=2#LiberationSans SDF 1');
     text-shadow: 1px 1px 1px rgb(0, 0, 0);
-    font-size: 45px;
 }
 
 .sprite {
@@ -44,8 +42,9 @@ VisualElement {
     padding-right: 4px;
     padding-top: 4px;
     padding-bottom: 4px;
-    font-size: 35px;
     -unity-text-align: middle-left;
+    font-size: 64px;
+    -unity-font-definition: url("project://database/Assets/Fonts/SYNTHETIC%20SHARPS.OTF?fileID=12800000&guid=35c1b520f86430e45bb1d0c7a38a2c66&type=3#SYNTHETIC SHARPS");
 }
 
 .file-box {
@@ -122,4 +121,22 @@ VisualElement {
 
 .unavailable {
     color: rgb(128, 128, 128);
+}
+
+.heading {
+    -unity-font-definition: url("project://database/Assets/Fonts/SYNTHETIC%20SHARPS.OTF?fileID=12800000&guid=35c1b520f86430e45bb1d0c7a38a2c66&type=3#SYNTHETIC SHARPS");
+    -unity-text-align: middle-center;
+    font-size: 64px;
+}
+
+.bodyText {
+    -unity-font-definition: url("project://database/Assets/TextMesh%20Pro/Fonts/LiberationSans.ttf?fileID=12800000&guid=e3265ab4bf004d28a9537516768c1c75&type=3#LiberationSans");
+}
+
+.statLabel {
+    font-size: 48px;
+}
+
+.portrait {
+    background-image: url("project://database/Assets/Sprites/CharacterPortraits1.png?fileID=2170970421244147848&guid=562b0f12a84600f4e9354958ab4218d6&type=3#Custom Head");
 }

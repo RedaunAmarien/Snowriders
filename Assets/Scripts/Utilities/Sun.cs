@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 
+[ExecuteAlways]
 public class Sun : MonoBehaviour
 {
     public float timeOfDayPercent, rotator;
@@ -11,7 +12,7 @@ public class Sun : MonoBehaviour
     public GameObject[] sceneNightLights;
     [Range(0, 1)]
     public float sceneSunrise, sceneSunset;
-    public bool timeStatic;
+    public bool timeStatic = true;
     [Range(0, 23)]
     public int staticHour;
     [Range(0, 59)]

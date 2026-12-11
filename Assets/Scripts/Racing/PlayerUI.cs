@@ -144,7 +144,7 @@ public class PlayerUI : MonoBehaviour
         {
             // Update UI texts.
             lapText.text = "Lap " + racerCore.currentLap + "/" + racerCore.totalLaps;
-            coinText.text = racerCore.coins.ToString("N0");
+            coinText.text = "<mspace=0.36em>" + racerCore.coins.ToString("N0");
             if (racerCore.place == 1)
             {
                 placementText.text = "1<sup>st</sup>";
@@ -173,7 +173,7 @@ public class PlayerUI : MonoBehaviour
                 shotsText.text = string.Empty;
             else
                 shotsText.text = racerCore.weaponAmmo.ToString("N0");
-            timeText.text = racerCore.trackManager.printTimer;
+            timeText.text = "<mspace=0.36em>" + racerCore.trackManager.printTimer;
         }
 
         else finishGraphic.SetActive(true);

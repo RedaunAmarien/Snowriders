@@ -12,6 +12,10 @@ scopes = {
 	"last_search.3BE40471" = "Replay"
 	"OpenInspectorPreview.3BE40471" = "0"
 	"currentGroup.3BE40471" = "all"
+	"picker_window_position_offset.00000000" = "65;152;320;550"
+	"picker_visibility_flags.00000000" = "0"
+	"picker_item_size.00000000" = "1"
+	"picker_inspector.00000000" = "0"
 }
 providers = {
 	adb = {
@@ -61,6 +65,56 @@ providers = {
 	}
 	profilermarkers = {
 		active = false
+		priority = 100
+		defaultAction = null
+	}
+	lightmaps = {
+		active = true
+		priority = 100
+		defaultAction = null
+	}
+	uiengine = {
+		active = true
+		priority = 100
+		defaultAction = null
+	}
+	uicustom = {
+		active = true
+		priority = 100
+		defaultAction = null
+	}
+	"project-auditor-issues" = {
+		active = true
+		priority = 100
+		defaultAction = null
+	}
+	"project-auditor-descriptors" = {
+		active = true
+		priority = 100
+		defaultAction = null
+	}
+	"toolbar-favorites" = {
+		active = true
+		priority = 100
+		defaultAction = null
+	}
+	"toolbar-elements" = {
+		active = true
+		priority = 100
+		defaultAction = null
+	}
+	uiuxml = {
+		active = true
+		priority = 200
+		defaultAction = null
+	}
+	shadow2dmaterial = {
+		active = true
+		priority = 100
+		defaultAction = null
+	}
+	light2dmaterial = {
+		active = true
 		priority = 100
 		defaultAction = null
 	}

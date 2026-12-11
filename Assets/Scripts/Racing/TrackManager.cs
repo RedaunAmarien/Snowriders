@@ -69,6 +69,8 @@ public class TrackManager : MonoBehaviour
     public UIDocument uiDoc;
     VisualElement root;
 
+    readonly WaitForSeconds waitOneSec = new(1);
+
     void Awake()
     {
         if (GameRam.currentSaveFile == null)
@@ -178,25 +180,6 @@ public class TrackManager : MonoBehaviour
             }
         }
 
-        //Setup Minimap
-        miniMap.style.backgroundImage = new(courseSettings.courseInfo.minimap);
-        //miniMap.style.backgroundSize
-        if (miniMap.contentRect.height < miniMap.contentRect.width)
-        {
-            miniMap.style.rotate = new StyleRotate(Quaternion.Euler(0, 0, -90));
-            for (int i = 0; i < 4; i++)
-            {
-                spriteHead[i].style.rotate = new(Quaternion.Euler(0, 0, 90));
-            }
-        }
-        if (GameRam.playerCount == 3)
-        {
-            miniMap.style.rotate = new(Quaternion.Euler(0, 0, 90));
-            for (int i = 0; i < 4; i++)
-            {
-                spriteHead[i].style.rotate = new StyleRotate(Quaternion.Euler(0, 0, -90));
-            }
-        }
         track = courseSettings.track;
         courseMin = track.GetComponent<Collider>().bounds.min;
         courseMax = track.GetComponent<Collider>().bounds.max;
@@ -235,8 +218,28 @@ public class TrackManager : MonoBehaviour
         }
         if (courseSettings.courseInfo.minimap != null)
         {
+            //Setup Minimap
             miniMap.style.width = courseSettings.courseInfo.minimap.rect.width;
             miniMap.style.height = courseSettings.courseInfo.minimap.rect.height;
+
+            miniMap.style.backgroundImage = new(courseSettings.courseInfo.minimap);
+            //miniMap.style.backgroundSize
+            if (miniMap.resolvedStyle.height < miniMap.resolvedStyle.width)
+            {
+                miniMap.style.rotate = new StyleRotate(Quaternion.Euler(0, 0, -90));
+                for (int i = 0; i < 4; i++)
+                {
+                    spriteHead[i].style.rotate = new(Quaternion.Euler(0, 0, 90));
+                }
+            }
+            if (GameRam.playerCount == 3)
+            {
+                miniMap.style.rotate = new(Quaternion.Euler(0, 0, 90));
+                for (int i = 0; i < 4; i++)
+                {
+                    spriteHead[i].style.rotate = new StyleRotate(Quaternion.Euler(0, 0, -90));
+                }
+            }
         }
 
         //Debug.Log("Track bounds size: " + (courseMax - courseMin).ToString());
@@ -332,7 +335,14 @@ public class TrackManager : MonoBehaviour
             }
         }
 
-        for (int i = 0; i < 4; i++)
+        for (int i = 0; i < GameRam.playerCount; i++)
+        {
+            //Initialize character stats from data.
+            racerCore[i].character = GameRam.allCharacters[GameRam.charForP[i]];
+            racerCore[i].board = GameRam.ownedBoards[GameRam.boardForP[i]];
+            racerCore[i].Initialize(demoMode);
+        }
+        for (int i = GameRam.playerCount; i < player.Length; i++)
         {
             //Initialize character stats from data.
             racerCore[i].character = GameRam.allCharacters[GameRam.charForP[i]];
@@ -463,11 +473,11 @@ public class TrackManager : MonoBehaviour
         //Start Countdown
         //readySetSet.GetComponent<Animator>().SetBool("Going", true);
         ready.RemoveFromClassList("hidden");
-        yield return new WaitForSeconds(1);
+        yield return waitOneSec;
 
         ready.AddToClassList("hidden");
         set.RemoveFromClassList("hidden");
-        yield return new WaitForSeconds(1);
+        yield return waitOneSec;
 
         set.AddToClassList("hidden");
         go.RemoveFromClassList("hidden");
@@ -478,7 +488,7 @@ public class TrackManager : MonoBehaviour
         timerOn = true;
         bgm.BeginMusic();
 
-        yield return new WaitForSeconds(1);
+        yield return waitOneSec;
         go.AddToClassList("hidden");
         countdownPanel.AddToClassList("hidden");
     }

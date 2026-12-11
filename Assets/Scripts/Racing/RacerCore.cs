@@ -192,6 +192,7 @@ public class RacerCore : MonoBehaviour
         jumpForce.y = Mathf.LerpUnclamped(175, 250, (character.jump + board.jump) / 10f);
 
         totalLaps = GameRam.lapCount;
+        Debug.Log("Current Board: " + board.boardName);
 
         if (board.boardName == "Pound of Feather")
         {
@@ -406,6 +407,7 @@ public class RacerCore : MonoBehaviour
 
         else if (other.gameObject.CompareTag("Track"))
         {
+            grounded = true;
             rigid.MoveRotation(Quaternion.RotateTowards(rigid.rotation, rigid.rotation * Quaternion.Euler(Vector3.SignedAngle(transform.up, other.contacts[0].normal, transform.right), 0, 0), 1));
         }
     }
@@ -657,96 +659,48 @@ public class RacerCore : MonoBehaviour
                 switch (place)
                 {
                     case 1:
-                        switch (val)
+                        currentWeapon = val switch
                         {
-                            case <= 17:
-                                currentWeapon = ItemProjectile.WeaponType.Ice;
-                                break;
-                            case <= 23:
-                                currentWeapon = ItemProjectile.WeaponType.Parachute;
-                                break;
-                            case <= 51:
-                                currentWeapon = ItemProjectile.WeaponType.Bomb;
-                                break;
-                            case <= 79:
-                                currentWeapon = ItemProjectile.WeaponType.Snowman;
-                                break;
-                            case <= 85:
-                                currentWeapon = ItemProjectile.WeaponType.Tornado;
-                                break;
-                            default:
-                                currentWeapon = ItemProjectile.WeaponType.Slapstick;
-                                break;
-                        }
+                            <= 17 => ItemProjectile.WeaponType.Ice,
+                            <= 23 => ItemProjectile.WeaponType.Parachute,
+                            <= 51 => ItemProjectile.WeaponType.Bomb,
+                            <= 79 => ItemProjectile.WeaponType.Snowman,
+                            <= 85 => ItemProjectile.WeaponType.Tornado,
+                            _ => ItemProjectile.WeaponType.Slapstick,
+                        };
                         break;
                     case 2:
-                        switch (val)
+                        currentWeapon = val switch
                         {
-                            case <= 17:
-                                currentWeapon = ItemProjectile.WeaponType.Ice;
-                                break;
-                            case <= 25:
-                                currentWeapon = ItemProjectile.WeaponType.Parachute;
-                                break;
-                            case <= 50:
-                                currentWeapon = ItemProjectile.WeaponType.Bomb;
-                                break;
-                            case <= 75:
-                                currentWeapon = ItemProjectile.WeaponType.Snowman;
-                                break;
-                            case <= 83:
-                                currentWeapon = ItemProjectile.WeaponType.Tornado;
-                                break;
-                            default:
-                                currentWeapon = ItemProjectile.WeaponType.Slapstick;
-                                break;
-                        }
+                            <= 17 => ItemProjectile.WeaponType.Ice,
+                            <= 25 => ItemProjectile.WeaponType.Parachute,
+                            <= 50 => ItemProjectile.WeaponType.Bomb,
+                            <= 75 => ItemProjectile.WeaponType.Snowman,
+                            <= 83 => ItemProjectile.WeaponType.Tornado,
+                            _ => ItemProjectile.WeaponType.Slapstick,
+                        };
                         break;
                     case 3:
-                        switch (val)
+                        currentWeapon = val switch
                         {
-                            case <= 17:
-                                currentWeapon = ItemProjectile.WeaponType.Ice;
-                                break;
-                            case <= 42:
-                                currentWeapon = ItemProjectile.WeaponType.Parachute;
-                                break;
-                            case <= 50:
-                                currentWeapon = ItemProjectile.WeaponType.Bomb;
-                                break;
-                            case <= 58:
-                                currentWeapon = ItemProjectile.WeaponType.Snowman;
-                                break;
-                            case <= 83:
-                                currentWeapon = ItemProjectile.WeaponType.Tornado;
-                                break;
-                            default:
-                                currentWeapon = ItemProjectile.WeaponType.Slapstick;
-                                break;
-                        }
+                            <= 17 => ItemProjectile.WeaponType.Ice,
+                            <= 42 => ItemProjectile.WeaponType.Parachute,
+                            <= 50 => ItemProjectile.WeaponType.Bomb,
+                            <= 58 => ItemProjectile.WeaponType.Snowman,
+                            <= 83 => ItemProjectile.WeaponType.Tornado,
+                            _ => ItemProjectile.WeaponType.Slapstick,
+                        };
                         break;
                     case 4:
-                        switch (val)
+                        currentWeapon = val switch
                         {
-                            case <= 17:
-                                currentWeapon = ItemProjectile.WeaponType.Ice;
-                                break;
-                            case <= 45:
-                                currentWeapon = ItemProjectile.WeaponType.Parachute;
-                                break;
-                            case <= 50:
-                                currentWeapon = ItemProjectile.WeaponType.Bomb;
-                                break;
-                            case <= 55:
-                                currentWeapon = ItemProjectile.WeaponType.Snowman;
-                                break;
-                            case <= 83:
-                                currentWeapon = ItemProjectile.WeaponType.Tornado;
-                                break;
-                            default:
-                                currentWeapon = ItemProjectile.WeaponType.Slapstick;
-                                break;
-                        }
+                            <= 17 => ItemProjectile.WeaponType.Ice,
+                            <= 45 => ItemProjectile.WeaponType.Parachute,
+                            <= 50 => ItemProjectile.WeaponType.Bomb,
+                            <= 55 => ItemProjectile.WeaponType.Snowman,
+                            <= 83 => ItemProjectile.WeaponType.Tornado,
+                            _ => ItemProjectile.WeaponType.Slapstick,
+                        };
                         break;
                 }
                 weaponAmmo = 3;
@@ -810,9 +764,15 @@ public class RacerCore : MonoBehaviour
             return;
         }
         if (board.boardName == "Poverty Board")
+        {
             StartCoroutine(Poverty());
-        if (board.boardName == "Wealth Board")
+            //Debug.Log("Poverty Board Found");
+        }
+        else if (board.boardName == "Wealth Board")
+        {
             StartCoroutine(Wealth());
+            //Debug.Log("Wealth Board Found");
+        }
     }
 
     void NewLap(Lift lift)
@@ -1241,7 +1201,11 @@ public class RacerCore : MonoBehaviour
     IEnumerator Poverty()
     {
         yield return new WaitForSeconds(moneyBoardTime);
-        if (coins > 0) coins--;
+        if (coins > 0)
+        {
+            coins--;
+            //Debug.Log("Removing a coin.");
+        }
         StartCoroutine(Poverty());
     }
 
@@ -1249,6 +1213,7 @@ public class RacerCore : MonoBehaviour
     {
         yield return new WaitForSeconds(moneyBoardTime);
         coins++;
+        //Debug.Log("Adding a coin.");
         StartCoroutine(Wealth());
     }
 

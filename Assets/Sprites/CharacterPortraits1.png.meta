@@ -101,7 +101,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -235,7 +237,7 @@ TextureImporter:
       name: Lily Head
       rect:
         serializedVersion: 2
-        x: 512
+        x: 1536
         y: 1536
         width: 512
         height: 512
@@ -257,7 +259,7 @@ TextureImporter:
       name: Lenny Head
       rect:
         serializedVersion: 2
-        x: 1024
+        x: 512
         y: 1536
         width: 512
         height: 512
@@ -279,7 +281,7 @@ TextureImporter:
       name: Alan Head
       rect:
         serializedVersion: 2
-        x: 1536
+        x: 1024
         y: 1536
         width: 512
         height: 512
@@ -421,3 +423,4 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

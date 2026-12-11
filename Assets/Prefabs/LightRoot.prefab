@@ -52,7 +52,7 @@ MonoBehaviour:
   sceneNightLights: []
   sceneSunrise: 0.25
   sceneSunset: 0.75
-  timeStatic: 0
+  timeStatic: 1
   staticHour: 0
   staticMinute: 0
 --- !u!1 &4974028479517426169

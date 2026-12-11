@@ -2,10 +2,10 @@
 }
 
 .unity-label {
-    font-size: 64px;
+    font-size: 97px;
     -unity-text-align: middle-center;
     white-space: nowrap;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=2230732570650464555&guid=7106556abc7d8bc468a6af6d00bf9774&type=3#NotInter-Regular");
+    -unity-font-definition: url("project://database/Assets/Fonts/SYNTHETIC%20SHARPS.OTF?fileID=12800000&guid=35c1b520f86430e45bb1d0c7a38a2c66&type=3#SYNTHETIC SHARPS");
     color: rgb(255, 255, 255);
     -unity-text-outline-width: 1px;
     -unity-text-outline-color: rgb(0, 0, 0);
